@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HSK 3 · Bài 11 · 别忘了把空调关了</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3FAFC;
+  --bg2:#E4F3F7;
+  --bg3:#D2EBF1;
+  --card:#FFFFFF;
+  --border:#C9E6ED;
+  --accent:#3FA0C2;
+  --accent-light:#DCF0F5;
+  --accent-dark:#2E7E9C;
+  --ice:#7FCBDD;
+  --text:#234654;
+  --text2:#5C828E;
+  --text3:#90AEB8;
+  --green:#5BA987;
+  --green-bg:#E9F6F0;
+  --red:#D17B66;
+  --red-bg:#FBEEEA;
+  --sage:#6FAFC4;
+  --r:14px;--r-lg:20px;--r-pill:99px;
+  --shadow:0 2px 14px rgba(63,160,194,0.08);
+  --shadow-md:0 6px 26px rgba(63,160,194,0.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* HEADER */
+.header{background:var(--card);border-bottom:1.5px solid var(--border);padding:0 1.5rem;position:sticky;top:0;z-index:50;}
+.header-inner{max-width:800px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;flex-wrap:wrap;gap:.5rem;}
+.logo{display:flex;align-items:center;gap:.6rem;}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--ice));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;}
+.logo-text{font-size:.85rem;font-weight:800;color:var(--text);}
+.logo-sub{font-size:.7rem;color:var(--text3);font-weight:600;}
+.nav-pills{display:flex;gap:.35rem;flex-wrap:wrap;}
+.np{border:none;background:none;border-radius:var(--r-pill);padding:.35rem .85rem;font-size:.7rem;font-weight:800;color:var(--text2);cursor:pointer;transition:all .18s;white-space:nowrap;font-family:'Nunito',sans-serif;}
+.np:hover{background:var(--bg2);}
+.np.on{background:var(--accent);color:#fff;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#EAF7FA 0%,#DCF0F5 50%,#CDE9F0 100%);padding:2.4rem 1.5rem 3rem;text-align:center;border-bottom:1.5px solid var(--border);position:relative;overflow:hidden;}
+.hero::before{content:"❄";position:absolute;left:6%;top:18%;font-size:3.4rem;color:rgba(63,160,194,.15);}
+.hero::after{content:"❄";position:absolute;right:8%;bottom:14%;font-size:2.6rem;color:rgba(63,160,194,.12);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1.5px solid var(--border);border-radius:var(--r-pill);padding:.3rem 1rem;font-size:.7rem;font-weight:800;color:var(--accent-dark);letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem;}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:1.8rem;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:.5rem;position:relative;}
+.hero p{color:var(--text2);font-size:.86rem;font-weight:600;position:relative;}
+.hero-chips{display:flex;justify-content:center;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap;position:relative;}
+.hc{background:#fff;border:1.5px solid var(--border);border-radius:var(--r-pill);padding:.3rem .9rem;font-size:.7rem;font-weight:700;color:var(--text2);}
+
+/* LAYOUT */
+.main{max-width:800px;margin:0 auto;padding:1.8rem 1.2rem 4rem;}
+.panel{display:none;}
+.panel.on{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sec-head{margin-bottom:1.4rem;}
+.sec-eyebrow{font-size:.66rem;font-weight:800;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem;}
+.sec-title{font-family:'Noto Serif SC',serif;font-size:1.3rem;font-weight:700;color:var(--text);}
+.sec-sub{font-size:.82rem;color:var(--text2);margin-top:.3rem;font-weight:600;}
+
+/* BUTTONS */
+.btn-check{background:var(--accent);color:#fff;border:none;border-radius:var(--r-pill);padding:.6rem 1.6rem;font-family:'Nunito',sans-serif;font-size:.86rem;font-weight:800;cursor:pointer;transition:all .18s;}
+.btn-check:hover{background:var(--accent-dark);transform:translateY(-1px);}
+.btn-ghost{background:var(--bg2);color:var(--text);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:.55rem 1.3rem;font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;}
+.btn-ghost:hover{background:var(--bg3);}
+.fib-actions{display:flex;gap:.6rem;justify-content:center;margin-top:1.2rem;flex-wrap:wrap;}
+.fb-ok{background:var(--green-bg);color:var(--green);}
+.fb-err{background:var(--red-bg);color:var(--red);}
+
+/* ── PART 1: MATCHING GAME ── */
+.match-progress{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;}
+.round-dots{display:flex;justify-content:center;gap:.4rem;margin-bottom:1rem;}
+.round-dot{width:9px;height:9px;border-radius:50%;background:var(--border);transition:all .25s;}
+.round-dot.done{background:var(--green);}
+.round-dot.current{background:var(--accent);width:22px;border-radius:5px;}
+.prog-bg{flex:1;height:5px;background:var(--bg3);border-radius:99px;overflow:hidden;}
+.prog-fill{height:5px;background:var(--accent);border-radius:99px;transition:width .4s ease;}
+.prog-txt{font-size:.78rem;font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.match-board{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.2rem;}
+.match-col-title{font-size:.68rem;font-weight:800;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem;grid-column:span 1;text-align:center;}
+.match-card{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:.85rem .7rem;cursor:pointer;transition:all .18s;text-align:center;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow);position:relative;}
+.match-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.match-card.hanzi{font-family:'Noto Serif SC',serif;font-size:1.5rem;color:var(--text);font-weight:700;}
+.match-card.def .def-icon{font-size:1.3rem;margin-bottom:2px;}
+.match-card.def .def-py{font-size:.78rem;color:var(--accent-dark);font-weight:700;}
+.match-card.def .def-vn{font-size:.78rem;color:var(--text2);font-weight:600;margin-top:1px;}
+.match-card.selected{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 3px rgba(63,160,194,.15);}
+.match-card.matched{border-color:var(--green);background:var(--green-bg);opacity:.55;pointer-events:none;}
+.match-card.wrong-flash{border-color:var(--red);background:var(--red-bg);animation:shake .35s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.match-summary{background:var(--card);border:2px solid var(--accent-light);border-radius:var(--r-lg);padding:2rem 1.5rem;text-align:center;box-shadow:var(--shadow);}
+.match-summary-score{font-family:'Noto Serif SC',serif;font-size:2.6rem;font-weight:700;color:var(--accent);}
+.match-summary-lbl{color:var(--text2);font-size:.85rem;margin-top:.3rem;font-weight:600;}
+.btn-restart{margin-top:1.1rem;background:var(--bg2);color:var(--text);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:.6rem 1.6rem;font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;}
+
+/* ── PART 2: FILL BLANK ── */
+.word-bank{background:var(--card);border:1.5px dashed var(--accent);border-radius:var(--r);padding:.9rem 1.1rem;margin-bottom:1.2rem;box-shadow:var(--shadow);}
+.wb-title{font-size:.66rem;font-weight:800;color:var(--accent-dark);letter-spacing:1px;text-transform:uppercase;margin-bottom:.6rem;}
+.wb-chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.wb-chip{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-pill);padding:5px 16px;font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--text);font-weight:600;cursor:pointer;transition:all .17s;user-select:none;}
+.wb-chip:hover{border-color:var(--accent);background:var(--accent-light);}
+.wb-chip.active{background:var(--accent);color:#fff;border-color:var(--accent-dark);}
+.wb-chip.used{opacity:.3;pointer-events:none;text-decoration:line-through;}
+.fib-q{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1rem 1.2rem;margin-bottom:.8rem;box-shadow:var(--shadow);}
+.fib-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;font-size:.72rem;font-weight:800;margin-right:.6rem;flex-shrink:0;}
+.fib-dialogue{padding:.15rem 0;}
+.fib-speaker{font-size:.78rem;font-weight:800;color:var(--accent-dark);margin-right:.3rem;}
+.fib-sent{font-family:'Noto Serif SC',serif;font-size:1.05rem;color:var(--text);line-height:2;}
+.fib-slot{display:inline-block;min-width:64px;border-bottom:2px solid var(--accent);background:var(--accent-light);border-radius:4px 4px 0 0;padding:0 8px;text-align:center;font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--text);font-weight:700;cursor:pointer;vertical-align:middle;transition:all .18s;line-height:1.6;}
+.fib-slot:empty::before{content:"＿";color:var(--accent);}
+.fib-slot.slot-ok{border-color:var(--green);background:var(--green-bg);color:var(--green);}
+.fib-slot.slot-err{border-color:var(--red);background:var(--red-bg);color:var(--red);}
+.fib-result{border-radius:var(--r);padding:.65rem 1.1rem;font-weight:700;font-size:.88rem;text-align:center;margin-top:.8rem;}
+.fib-ref-box{display:none;margin-top:.9rem;background:var(--bg2);border-left:4px solid var(--accent);border-radius:10px;padding:.9rem 1.1rem;}
+.fib-ref-box.show{display:block;}
+.fib-ref-title{font-size:.7rem;font-weight:800;color:var(--accent-dark);letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem;}
+.fib-ref-item{font-family:'Noto Serif SC',serif;font-size:.92rem;color:var(--text);margin-bottom:.3rem;line-height:1.7;}
+.fib-ref-item b{color:var(--accent-dark);}
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;display:none;}
+/* ── PART 3: 借 vs 借给 ── */
+.jjq-q{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.2rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+.jjq-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;font-size:.72rem;font-weight:800;margin-right:.5rem;flex-shrink:0;}
+.jjq-hanzi{font-family:'Noto Serif SC',serif;font-size:1.15rem;color:var(--text);display:inline-block;vertical-align:middle;margin-bottom:.8rem;}
+.jjq-owner-label{font-size:.74rem;font-weight:800;color:var(--text3);letter-spacing:.5px;margin-bottom:.5rem;text-transform:uppercase;}
+.jjq-owner-opts{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;}
+.jjq-owner-btn{border:1.5px solid var(--border);background:var(--bg);border-radius:var(--r-pill);padding:.4rem 1.1rem;font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:700;color:var(--text2);cursor:pointer;transition:all .17s;}
+.jjq-owner-btn:hover{border-color:var(--accent);background:var(--accent-light);}
+.jjq-owner-btn.picked{background:var(--accent);color:#fff;border-color:var(--accent-dark);}
+.jjq-owner-btn.picked.right{background:var(--green);border-color:var(--green);}
+.jjq-owner-btn.picked.wrong{background:var(--red);border-color:var(--red);}
+.jjq-owner-fb{font-size:.78rem;font-weight:700;margin-bottom:.9rem;display:none;}
+.jjq-owner-fb.show{display:block;}
+.jjq-owner-fb.ok{color:var(--green);}
+.jjq-owner-fb.no{color:var(--red);}
+.jjq-translate-row{display:none;}
+.jjq-translate-row.show{display:block;}
+.jjq-input{width:100%;min-height:50px;border:1.5px solid var(--border);border-radius:var(--r);padding:.6rem .9rem;font-family:'Nunito',sans-serif;font-size:.9rem;color:var(--text);outline:none;resize:vertical;transition:border .2s;}
+.jjq-input:focus{border-color:var(--accent);}
+.jjq-ref-row{margin-top:.6rem;}
+.jjq-ref-box{display:none;margin-top:.6rem;background:var(--green-bg);border-left:4px solid var(--green);border-radius:8px;padding:.6rem .9rem;font-size:.86rem;color:var(--green);font-weight:600;line-height:1.6;}
+.jjq-ref-box.show{display:block;}
+.btn-reveal{border:1.5px solid var(--accent);background:none;color:var(--accent-dark);border-radius:var(--r-pill);padding:.4rem 1.1rem;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .17s;}
+.btn-reveal:hover{background:var(--accent-light);}
+
+/* ── PART 4: 左右 translation ── */
+.zy-intro{background:var(--accent-light);border:1.5px solid var(--border);border-radius:var(--r);padding:.9rem 1.1rem;margin-bottom:1.3rem;font-size:.84rem;font-weight:600;color:var(--accent-dark);line-height:1.6;}
+.zy-q{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow);}
+.zy-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;font-size:.72rem;font-weight:800;margin-right:.5rem;flex-shrink:0;}
+.zy-vn{font-size:.95rem;color:var(--text);font-weight:700;display:inline-block;vertical-align:middle;margin-bottom:.75rem;}
+.zy-input{width:100%;min-height:50px;border:1.5px solid var(--border);border-radius:var(--r);padding:.6rem .9rem;font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--text);outline:none;resize:vertical;transition:border .2s;}
+.zy-input:focus{border-color:var(--accent);}
+.zy-input.zy-correct{border-color:var(--green);background:var(--green-bg);}
+.zy-input.zy-wrong{border-color:var(--red);background:var(--red-bg);}
+.zy-fb{font-size:.82rem;font-weight:700;margin-top:.5rem;display:none;}
+.zy-fb.show{display:block;}
+.zy-fb.ok{color:var(--green);}
+.zy-fb.no{color:var(--red);}
+.zy-submit-row{display:flex;gap:.6rem;justify-content:center;margin:1.3rem 0 .5rem;flex-wrap:wrap;}
+.zy-summary{background:var(--card);border:2px solid var(--accent-light);border-radius:var(--r-lg);padding:1.3rem 1.5rem;text-align:center;margin-bottom:1.2rem;box-shadow:var(--shadow);}
+.zy-summary-score{font-family:'Noto Serif SC',serif;font-size:2rem;font-weight:700;color:var(--accent);}
+.zy-summary-lbl{color:var(--text2);font-size:.82rem;margin-top:.2rem;font-weight:600;}
+.zy-ref-row{margin-top:.6rem;}
+.zy-ref-box{display:none;margin-top:.6rem;background:var(--green-bg);border-left:4px solid var(--green);border-radius:8px;padding:.6rem .9rem;font-family:'Noto Serif SC',serif;font-size:.95rem;color:var(--green);font-weight:600;line-height:1.6;}
+.zy-ref-box.show{display:block;}
+/* ── PART 5: 把字句 ── */
+.ba-example{background:var(--accent-light);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.3rem;margin-bottom:1.4rem;}
+.ba-example-title{font-size:.68rem;font-weight:800;color:var(--accent-dark);letter-spacing:1px;text-transform:uppercase;margin-bottom:.7rem;}
+.ba-example-row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-family:'Noto Serif SC',serif;font-size:1.1rem;color:var(--text);margin-bottom:.6rem;}
+.ba-arrow{color:var(--accent-dark);font-size:1.2rem;}
+.ba-tag{display:inline-block;background:var(--accent);color:#fff;border-radius:5px;padding:0 6px;font-size:.95rem;margin:0 2px;font-weight:700;}
+.ba-underline-b{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;}
+.ba-example-note{font-size:.82rem;color:var(--text2);font-weight:600;}
+.ba-example-note b{color:var(--accent-dark);}
+
+.ba-q{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow);}
+.ba-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;font-size:.72rem;font-weight:800;margin-right:.5rem;flex-shrink:0;}
+.ba-orig{font-family:'Noto Serif SC',serif;font-size:1.1rem;color:var(--text);display:inline-block;vertical-align:middle;margin-bottom:.85rem;}
+.ba-input{width:100%;min-height:54px;border:1.5px solid var(--border);border-radius:var(--r);padding:.6rem .9rem;font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--text);outline:none;resize:vertical;transition:border .2s;}
+.ba-input:focus{border-color:var(--accent);}
+.ba-input.ba-correct{border-color:var(--green);background:var(--green-bg);}
+.ba-input.ba-wrong{border-color:var(--red);background:var(--red-bg);}
+.ba-fb{font-size:.82rem;font-weight:700;margin-top:.5rem;display:none;}
+.ba-fb.show{display:block;}
+.ba-fb.ok{color:var(--green);}
+.ba-fb.no{color:var(--red);}
+.ba-submit-row{display:flex;gap:.6rem;justify-content:center;margin:1.3rem 0 .5rem;flex-wrap:wrap;}
+.ba-summary{background:var(--card);border:2px solid var(--accent-light);border-radius:var(--r-lg);padding:1.3rem 1.5rem;text-align:center;margin-bottom:1.2rem;box-shadow:var(--shadow);}
+.ba-summary-score{font-family:'Noto Serif SC',serif;font-size:2rem;font-weight:700;color:var(--accent);}
+.ba-summary-lbl{color:var(--text2);font-size:.82rem;margin-top:.2rem;font-weight:600;}
+.ba-ref-row{margin-top:.6rem;}
+.ba-ref-box{display:none;margin-top:.6rem;background:var(--green-bg);border-left:4px solid var(--green);border-radius:8px;padding:.6rem .9rem;font-family:'Noto Serif SC',serif;font-size:.98rem;color:var(--green);font-weight:600;line-height:1.7;}
+.ba-ref-box.show{display:block;}
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">❄️</div>
+      <div>
+        <div class="logo-text">HSK 3 · 标准教程</div>
+        <div class="logo-sub">Bài 11 · Ôn Luyện Từ Vựng</div>
+      </div>
+    </div>
+    <div class="nav-pills">
+      <button class="np on" onclick="switchPanel(0)">Phần 1 · 配对</button>
+      <button class="np" onclick="switchPanel(1)">Phần 2 · 填空</button>
+      <button class="np" onclick="switchPanel(2)">Phần 3 · 借/借给</button>
+      <button class="np" onclick="switchPanel(3)">Phần 4 · 左右</button>
+      <button class="np" onclick="switchPanel(4)">Phần 5 · 把</button>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">🌬️ 第十一课 · Bài 11</div>
+  <h1>别忘了把空调关了</h1>
+  <p>Ôn luyện từ vựng — Trò chơi ghép thẻ — Điền từ</p>
+  <div class="hero-chips">
+    <span class="hc">18 từ mới</span>
+    <span class="hc">Ghép thẻ chữ Hán</span>
+    <span class="hc">Điền từ vào chỗ trống</span>
+    <span class="hc">借 vs 借给</span>
+    <span class="hc">Số ước lượng 左右</span>
+    <span class="hc">Câu chữ 把</span>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ════════ PANEL 0: MATCHING GAME ════════ -->
+<div class="panel on" id="panel0">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Phần 1 · 配对游戏</div>
+    <div class="sec-title">Trò chơi ghép thẻ từ vựng</div>
+    <div class="sec-sub">Nhấn 1 thẻ chữ Hán + 1 thẻ pinyin/nghĩa khớp với nhau để ghép đôi. Mỗi vòng 5 từ, ghép hết tự động sang vòng tiếp theo.</div>
+  </div>
+  <div class="round-dots" id="roundDots"></div>
+  <div class="match-progress">
+    <div class="prog-bg"><div class="prog-fill" id="matchProg" style="width:0%"></div></div>
+    <div class="prog-txt" id="matchCnt">0 / 18 cặp</div>
+  </div>
+  <div id="matchArea"></div>
+</div>
+
+<!-- ════════ PANEL 1: FILL BLANK ════════ -->
+<div class="panel" id="panel1">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Phần 2 · 填空</div>
+    <div class="sec-title">Điền từ thích hợp vào chỗ trống</div>
+    <div class="sec-sub">Nhấn chọn từ trong bảng từ → nhấn vào chỗ trống để điền.</div>
+  </div>
+  <div class="word-bank">
+    <div class="wb-title">Bảng từ · 词语 (1)</div>
+    <div class="wb-chips" id="wbChips1"></div>
+  </div>
+  <div id="fibArea1"></div>
+
+  <div class="word-bank">
+    <div class="wb-title">Bảng từ · 词语 (2)</div>
+    <div class="wb-chips" id="wbChips2"></div>
+  </div>
+  <div id="fibArea2"></div>
+
+  <div class="fib-actions">
+    <button class="btn-check" onclick="fibCheck()">✅ Kiểm tra</button>
+    <button class="btn-ghost" onclick="fibReset()">🔄 Làm lại</button>
+    <button class="btn-ghost" id="fibRefBtn" onclick="fibToggleRef()">💡 Xem đáp án tham khảo</button>
+  </div>
+  <div id="fibRes" class="fib-result"></div>
+  <div id="fibRefBox" class="fib-ref-box"></div>
+</div>
+
+<!-- ════════ PANEL 2: 借 vs 借给 ════════ -->
+<div class="panel" id="panel2">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Phần 3 · 语法辨析</div>
+    <div class="sec-title">Phân biệt 借 và 借给</div>
+    <div class="sec-sub">借 = mượn (chủ thể là người MƯỢN đồ); 借给 = cho mượn (chủ thể là người CHO MƯỢN). <u style="text-decoration-color:var(--accent)">Gạch xanh dương</u> = chủ ngữ, <u style="text-decoration-color:var(--green)">gạch xanh lá</u> = tân ngữ liên quan đến chủ sở hữu.</div>
+  </div>
+  <div id="jjqArea"></div>
+</div>
+
+<!-- ════════ PANEL 3: 左右 ════════ -->
+<div class="panel" id="panel3">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Phần 4 · 表示大约的数量 (2)</div>
+    <div class="sec-title">Cách diễn tả số ước lượng — 左右</div>
+    <div class="sec-sub">左右 đặt sau số lượng/thời gian để diễn tả "khoảng, xấp xỉ". Dịch các câu tiếng Việt sau sang tiếng Trung.</div>
+  </div>
+  <div id="zySummary"></div>
+  <div id="zyArea"></div>
+  <div class="zy-submit-row">
+    <button class="btn-check" onclick="zySubmitAll()">✅ Nộp bài</button>
+    <button class="btn-ghost" onclick="zyResetAll()">🔄 Làm lại</button>
+  </div>
+</div>
+
+<!-- ════════ PANEL 4: 把 ════════ -->
+<div class="panel" id="panel4">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Phần 5 · 把字句</div>
+    <div class="sec-title">Câu chữ 把</div>
+    <div class="sec-sub">Cấu trúc: <b>A 把 B + Động từ...</b> — A là chủ thể hành động, B là đối tượng bị tác động, đặt trước động từ.</div>
+  </div>
+
+  <div class="ba-example">
+    <div class="ba-example-title">📌 Ví dụ</div>
+    <div class="ba-example-row">
+      <span class="ba-example-orig">我做好晚饭了。</span>
+      <span class="ba-arrow">⟹</span>
+      <span class="ba-example-result">我<span class="ba-tag ba-a">把</span><u class="ba-underline-b">晚饭</u>做好了。</span>
+    </div>
+    <div class="ba-example-note">A = <b>我</b> &nbsp;|&nbsp; B = <b>晚饭</b> &nbsp;|&nbsp; V = <b>做好</b></div>
+  </div>
+
+  <div id="baSummary"></div>
+  <div id="baArea"></div>
+  <div class="ba-submit-row">
+    <button class="btn-check" onclick="baSubmitAll()">✅ Nộp bài</button>
+    <button class="btn-ghost" onclick="baResetAll()">🔄 Làm lại</button>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+function switchPanel(i){
+  document.querySelectorAll('.np').forEach((b,j)=>b.classList.toggle('on',i===j));
+  document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',i===j));
+}
+function shuffleArr(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+// ══════════════════════════════════
+// VOCAB DATA
+// ══════════════════════════════════
+const VOCAB=[
+  {h:'图书馆',p:'tú shū guǎn',v:'Thư viện',icon:'📚'},
+  {h:'借',p:'jiè',v:'Mượn, vay',icon:'🤝'},
+  {h:'词典',p:'cí diǎn',v:'Từ điển',icon:'📕'},
+  {h:'还',p:'huán',v:'Trả lại',icon:'↩️'},
+  {h:'灯',p:'dēng',v:'Đèn',icon:'💡'},
+  {h:'会议',p:'huì yì',v:'Cuộc họp',icon:'🗣️'},
+  {h:'结束',p:'jié shù',v:'Kết thúc, chấm dứt',icon:'🏁'},
+  {h:'忘记',p:'wàng jì',v:'Quên',icon:'🤔'},
+  {h:'空调',p:'kōng tiáo',v:'Máy lạnh',icon:'❄️'},
+  {h:'关',p:'guān',v:'Đóng, tắt',icon:'🔌'},
+  {h:'地铁',p:'dì tiě',v:'Tàu điện ngầm',icon:'🚇'},
+  {h:'双',p:'shuāng',v:'Đôi (lượng từ)',icon:'👟'},
+  {h:'筷子',p:'kuài zi',v:'Đũa',icon:'🥢'},
+  {h:'啤酒',p:'píjiǔ',v:'Bia, rượu bia',icon:'🍺'},
+  {h:'口',p:'kǒu',v:'Miếng, ngụm (lượng từ)',icon:'👄'},
+  {h:'瓶子',p:'píng zi',v:'Cái chai',icon:'🍼'},
+  {h:'笔记本电脑',p:'bǐ jì běn diànnǎo',v:'Laptop',icon:'💻'},
+  {h:'电子邮件',p:'diàn zǐ yóu jiàn',v:'Thư điện tử, email',icon:'📧'},
+];
+
+// ══════════════════════════════════
+// SOUND EFFECT: "ting"
+// ══════════════════════════════════
+let audioCtx=null;
+function ensureAudio(){
+  if(!audioCtx){
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  }
+  if(audioCtx.state==='suspended')audioCtx.resume();
+}
+function playTing(freq=1300,duration=0.18,vol=0.18){
+  try{
+    ensureAudio();
+    const t0=audioCtx.currentTime;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(freq,t0);
+    osc.frequency.exponentialRampToValueAtTime(freq*0.6,t0+duration);
+    gain.gain.setValueAtTime(vol,t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t0+duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t0);
+    osc.stop(t0+duration);
+  }catch(e){}
+}
+function playClick(){playTing(700,0.07,0.08);}
+function playSuccess(){playTing(1300,0.22,0.16);setTimeout(()=>playTing(1700,0.18,0.13),80);}
+function playWrong(){
+  try{
+    ensureAudio();
+    const t0=audioCtx.currentTime;
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(220,t0);
+    gain.gain.setValueAtTime(0.12,t0);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t0+0.18);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start(t0);osc.stop(t0+0.18);
+  }catch(e){}
+}
+
+// ══════════════════════════════════
+// PART 1: MATCHING GAME (rounds of 5)
+// ══════════════════════════════════
+function chunk(arr,size){
+  const out=[];
+  for(let i=0;i<arr.length;i+=size)out.push(arr.slice(i,i+size));
+  return out;
+}
+const ROUNDS=chunk(VOCAB,5); // [5,5,5,3] for 18 items
+let curRound=0;
+let hanziCards=[],defCards=[],selHanzi=null,selDef=null,matchedCount=0,totalPairs=5;
+let busy=false;
+
+function renderRoundDots(){
+  document.getElementById('roundDots').innerHTML=ROUNDS.map((_,i)=>{
+    let cls='round-dot';
+    if(i<curRound)cls+=' done';
+    else if(i===curRound)cls+=' current';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+}
+
+function buildMatch(){
+  const items=ROUNDS[curRound];
+  items.forEach(v=>v.matched=false);
+  hanziCards=shuffleArr(items.map((v,i)=>i));
+  defCards=shuffleArr(items.map((v,i)=>i));
+  matchedCount=0;
+  totalPairs=items.length;
+  selHanzi=null;selDef=null;busy=false;
+  renderRoundDots();
+  renderMatch();
+}
+
+function renderMatch(){
+  document.getElementById('matchCnt').textContent=matchedCount+' / '+totalPairs+' cặp';
+  document.getElementById('matchProg').style.width=(matchedCount/totalPairs*100)+'%';
+
+  if(matchedCount===totalPairs){
+    const isLast=curRound>=ROUNDS.length-1;
+    document.getElementById('matchArea').innerHTML=`<div class="match-summary">
+      <div class="match-summary-score">🎉</div>
+      <div class="match-summary-lbl">${isLast?'Tuyệt vời! Bạn đã hoàn thành tất cả các vòng!':'Hoàn thành vòng '+(curRound+1)+'!'}</div>
+      <button class="btn-restart" onclick="buildMatch()">🔄 Chơi lại vòng này</button>
+      ${!isLast?'<button class="btn-check" style="margin-left:.6rem" onclick="nextRound()">➡️ Vòng tiếp theo</button>':'<button class="btn-check" style="margin-left:.6rem" onclick="restartAllRounds()">🔁 Chơi lại từ đầu</button>'}
+    </div>`;
+    if(!isLast){
+      setTimeout(()=>{ if(matchedCount===totalPairs) nextRound(); },1400);
+    }
+    return;
+  }
+
+  const items=ROUNDS[curRound];
+  let rowsHTML='<div class="match-col-title">汉字</div><div class="match-col-title">Pinyin & Nghĩa</div>';
+  for(let i=0;i<hanziCards.length;i++){
+    const lv=items[hanziCards[i]];
+    let lcls='match-card hanzi';
+    if(lv.matched)lcls+=' matched';else if(selHanzi===hanziCards[i])lcls+=' selected';
+    rowsHTML+=`<div class="${lcls}" onclick="pickHanzi(${hanziCards[i]})">${lv.h}</div>`;
+
+    const rv=items[defCards[i]];
+    let rcls='match-card def';
+    if(rv.matched)rcls+=' matched';else if(selDef===defCards[i])rcls+=' selected';
+    rowsHTML+=`<div class="${rcls}" onclick="pickDef(${defCards[i]})">
+      <div class="def-icon">${rv.icon}</div>
+      <div class="def-py">${rv.p}</div>
+      <div class="def-vn">${rv.v}</div>
+    </div>`;
+  }
+  document.getElementById('matchArea').innerHTML=`<div class="match-board">${rowsHTML}</div>`;
+}
+
+function nextRound(){
+  curRound=Math.min(curRound+1,ROUNDS.length-1);
+  buildMatch();
+}
+function restartAllRounds(){
+  curRound=0;
+  buildMatch();
+}
+
+function pickHanzi(idx){
+  const items=ROUNDS[curRound];
+  if(busy||items[idx].matched)return;
+  playClick();
+  selHanzi=idx;
+  renderMatch();
+  tryMatch();
+}
+function pickDef(idx){
+  const items=ROUNDS[curRound];
+  if(busy||items[idx].matched)return;
+  playClick();
+  selDef=idx;
+  renderMatch();
+  tryMatch();
+}
+function tryMatch(){
+  if(selHanzi===null||selDef===null)return;
+  busy=true;
+  const items=ROUNDS[curRound];
+  if(selHanzi===selDef){
+    playSuccess();
+    items[selHanzi].matched=true;
+    matchedCount++;
+    selHanzi=null;selDef=null;
+    busy=false;
+    renderMatch();
+  } else {
+    playWrong();
+    renderMatch();
+    setTimeout(()=>{
+      document.querySelectorAll('.match-card.selected').forEach(el=>el.classList.add('wrong-flash'));
+    },10);
+    setTimeout(()=>{
+      selHanzi=null;selDef=null;
+      busy=false;
+      renderMatch();
+    },550);
+  }
+}
+
+// ══════════════════════════════════
+// PART 2: FILL IN BLANK
+// ══════════════════════════════════
+const FIB_BANK_1=['瓶子','空调','词典','双','口'];
+const FIB_BANK_2=['习惯','结束','关','还（huán）','会议'];
+
+const FIB_Q1=[
+  {lines:[{speaker:'',segs:['拿两',{slot:0,ans:'双'},'筷子就可以了，今天爸爸不回来吃晚饭。']}]},
+  {lines:[{speaker:'',segs:['这本',{slot:1,ans:'词典'},'是我朋友的，不是我的。']}]},
+  {lines:[{speaker:'',segs:['这种咖啡特别好喝，你快来喝一',{slot:2,ans:'口'},'吧。']}]},
+  {lines:[{speaker:'',segs:['桌子上有一个',{slot:3,ans:'瓶子'},'，是谁的？']}]},
+  {lines:[{speaker:'',segs:['你怎么没开',{slot:4,ans:'空调'},'？太热了！']}]},
+];
+
+const FIB_Q2=[
+  {lines:[
+    {speaker:'A：',segs:['你把灯',{slot:5,ans:'关'},'了吧，我要睡觉了。']},
+    {speaker:'B：',segs:['好，我马上就去。']},
+  ]},
+  {lines:[
+    {speaker:'A：',segs:['你可以帮我把书',{slot:6,ans:'还（huán）'},'了吗？']},
+    {speaker:'B：',segs:['明天下午可以吗？']},
+  ]},
+  {lines:[
+    {speaker:'A：',segs:['音乐会',{slot:7,ans:'结束'},'以后，我们一起去饭馆吃饭吧。']},
+    {speaker:'B：',segs:['还是回家吃吧。']},
+  ]},
+  {lines:[
+    {speaker:'A：',segs:['你下课以后常常做什么？']},
+    {speaker:'B：',segs:['我下了汉语课',{slot:8,ans:'习惯'},'去图书馆。']},
+  ]},
+  {lines:[
+    {speaker:'A：',segs:['今天的',{slot:9,ans:'会议'},'是几点的？']},
+    {speaker:'B：',segs:['下午两点半。']},
+  ]},
+];
+
+let fibPick=null;
+const fibVals={};
+
+function buildFIB(){
+  Object.keys(fibVals).forEach(k=>delete fibVals[k]);
+  fibPick=null;
+  document.getElementById('wbChips1').innerHTML=FIB_BANK_1.map((w,i)=>`<span class="wb-chip" id="wbc1_${i}" onclick="fibSelChip('1_${i}','${w}')">${w}</span>`).join('');
+  document.getElementById('wbChips2').innerHTML=FIB_BANK_2.map((w,i)=>`<span class="wb-chip" id="wbc2_${i}" onclick="fibSelChip('2_${i}','${w}')">${w}</span>`).join('');
+  renderFIB();
+}
+
+function renderFIBGroup(containerID,data){
+  document.getElementById(containerID).innerHTML=data.map((q,qi)=>{
+    const num=q.lines[0].segs.find(s=>typeof s!=='string')?.slot ?? null;
+    const linesHTML=q.lines.map(line=>{
+      const segsHTML=line.segs.map(seg=>{
+        if(typeof seg==='string')return `<span class="fib-sent">${seg}</span>`;
+        const val=fibVals[seg.slot]||'';
+        return `<span class="fib-slot" id="slot${seg.slot}" onclick="fibFillSlot(${seg.slot})">${val}</span>`;
+      }).join('');
+      const spk=line.speaker?`<span class="fib-speaker">${line.speaker}</span>`:'';
+      return `<div class="fib-dialogue">${spk}<span style="display:inline">${segsHTML}</span></div>`;
+    }).join('');
+    const firstSlot=findFirstSlot(q);
+    return `<div class="fib-q">
+      <span class="fib-qnum">${firstSlot+1}</span>
+      <span style="display:inline-block;width:calc(100% - 34px);vertical-align:top">${linesHTML}</span>
+    </div>`;
+  }).join('');
+}
+function findFirstSlot(q){
+  for(const line of q.lines){
+    for(const seg of line.segs){
+      if(typeof seg!=='string')return seg.slot;
+    }
+  }
+  return 0;
+}
+
+function renderFIB(){
+  renderFIBGroup('fibArea1',FIB_Q1);
+  renderFIBGroup('fibArea2',FIB_Q2);
+}
+
+function fibSelChip(key,w){
+  document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('active'));
+  fibPick={key,w};
+  document.getElementById('wbc'+key).classList.add('active');
+}
+
+function fibFillSlot(slotId){
+  if(!fibPick)return;
+  const old=fibVals[slotId];
+  if(old){
+    const bank=fibPick.key.startsWith('1')?FIB_BANK_1:FIB_BANK_2;
+    const prefix=fibPick.key.startsWith('1')?'1_':'2_';
+    const oi=bank.indexOf(old);
+    if(oi>-1)document.getElementById('wbc'+prefix+oi).classList.remove('used');
+  }
+  fibVals[slotId]=fibPick.w;
+  document.getElementById('wbc'+fibPick.key).classList.add('used');
+  document.getElementById('wbc'+fibPick.key).classList.remove('active');
+  fibPick=null;
+  renderFIB();
+}
+
+function fibCheck(){
+  let right=0,total=0;
+  [...FIB_Q1,...FIB_Q2].forEach(q=>{
+    q.lines.forEach(line=>{
+      line.segs.forEach(seg=>{
+        if(typeof seg!=='string'){
+          total++;
+          const ok=(fibVals[seg.slot]||'')===seg.ans;
+          if(ok)right++;
+        }
+      });
+    });
+  });
+  const res=document.getElementById('fibRes');
+  const all=right===total;
+  res.className='fib-result '+(all?'fb-ok':'fb-err');
+  res.textContent=all?`🎉 Tuyệt vời! Đúng hết ${total}/${total} chỗ trống!`:`⚠️ Bạn đúng ${right}/${total} chỗ trống. Hãy kiểm tra lại bài làm nhé!`;
+
+  if(all){
+    playSuccess();
+    fireConfetti();
+  } else {
+    playWrong();
+  }
+}
+
+function fibToggleRef(){
+  const box=document.getElementById('fibRefBox');
+  const btn=document.getElementById('fibRefBtn');
+  const showing=box.classList.contains('show');
+  if(!showing){
+    const allQ=[...FIB_Q1,...FIB_Q2];
+    const items=allQ.map(q=>{
+      const slots=[];
+      q.lines.forEach(line=>line.segs.forEach(seg=>{if(typeof seg!=='string')slots.push(seg.ans);}));
+      const num=findFirstSlot(q)+1;
+      return `<div class="fib-ref-item"><b>Câu ${num}:</b> ${slots.join(' / ')}</div>`;
+    }).join('');
+    document.getElementById('fibRefBox').innerHTML=`<div class="fib-ref-title">📌 Đáp án tham khảo</div>${items}`;
+  }
+  box.classList.toggle('show',!showing);
+  btn.textContent=showing?'💡 Xem đáp án tham khảo':'🙈 Ẩn đáp án tham khảo';
+}
+
+// ── CONFETTI EFFECT ──
+function fireConfetti(){
+  const canvas=document.getElementById('confettiCanvas');
+  canvas.style.display='block';
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  const ctx=canvas.getContext('2d');
+  const colors=['#3FA0C2','#7FCBDD','#5BA987','#F5C26B','#E8849A','#9B8FD1'];
+  const particles=[];
+  const count=140;
+  for(let i=0;i<count;i++){
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:-20-Math.random()*canvas.height*0.3,
+      r:4+Math.random()*5,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      vx:(Math.random()-0.5)*3,
+      vy:2+Math.random()*3,
+      rot:Math.random()*360,
+      vrot:(Math.random()-0.5)*10,
+      shape:Math.random()>0.5?'rect':'circle'
+    });
+  }
+  let frame=0;
+  const maxFrames=150;
+  function animate(){
+    frame++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.vy+=0.04;
+      p.rot+=p.vrot;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=Math.max(0,1-frame/maxFrames);
+      if(p.shape==='rect'){
+        ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0,0,p.r/2,0,Math.PI*2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+    if(frame<maxFrames){
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      canvas.style.display='none';
+    }
+  }
+  animate();
+}
+
+function fibReset(){
+  fibPick=null;
+  Object.keys(fibVals).forEach(k=>{fibVals[k]='';});
+  FIB_BANK_1.forEach((_,i)=>{const c=document.getElementById('wbc1_'+i);if(c)c.classList.remove('used','active');});
+  FIB_BANK_2.forEach((_,i)=>{const c=document.getElementById('wbc2_'+i);if(c)c.classList.remove('used','active');});
+  document.getElementById('fibRes').textContent='';
+  document.getElementById('fibRes').className='fib-result';
+  document.getElementById('fibRefBox').classList.remove('show');
+  document.getElementById('fibRefBox').innerHTML='';
+  document.getElementById('fibRefBtn').textContent='💡 Xem đáp án tham khảo';
+  renderFIB();
+}
+
+// ══════════════════════════════════
+// PART 3: 借 vs 借给 (owner identification + translation)
+// ══════════════════════════════════
+// owner: who currently possesses the object BEFORE the sentence's action
+// For 借 (mượn): subject borrows FROM someone else -> owner = the "other" person (跟/向 + person, or implied)
+// For 借给 (cho mượn): subject lends TO someone else -> owner = the subject themself
+const JJQ_DATA=[
+  {
+    h:'小明借我的钱。',
+    subj:'小明',obj:'我',
+    owners:['小明','我'],
+    correctOwner:'我',
+    ref:'Tiểu Minh mượn tiền của tôi.'
+  },
+  {
+    h:'他们跟我借车。',
+    subj:'他们',obj:'我',
+    owners:['他们','我'],
+    correctOwner:'我',
+    ref:'Họ mượn xe của tôi.'
+  },
+  {
+    h:'小明向我借一本书。',
+    subj:'小明',obj:'我',
+    owners:['小明','我'],
+    correctOwner:'我',
+    ref:'Tiểu Minh mượn một cuốn sách của tôi.'
+  },
+  {
+    h:'小明借给我汉语词典。',
+    subj:'小明',obj:'我',
+    owners:['小明','我'],
+    correctOwner:'小明',
+    ref:'Tiểu Minh cho tôi mượn từ điển tiếng Trung.'
+  },
+  {
+    h:'同桌借给我一支笔。',
+    subj:'同桌',obj:'我',
+    owners:['同桌','我'],
+    correctOwner:'同桌',
+    ref:'Bạn cùng bàn cho tôi mượn một cây bút.'
+  },
+];
+
+const jjqState=JJQ_DATA.map(()=>({pickedOwner:null}));
+
+function jjqHighlight(h,subj,obj){
+  // Underline subject (first occurrence) and object (first occurrence after subject)
+  let result=h;
+  const subjMark='<u style="text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px">'+subj+'</u>';
+  const objMark='<u style="text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px">'+obj+'</u>';
+  // Replace subject only at the start (first match)
+  const subjIdx=result.indexOf(subj);
+  if(subjIdx!==-1){
+    result=result.slice(0,subjIdx)+subjMark+result.slice(subjIdx+subj.length);
+  }
+  // Replace object after subject position
+  const searchFrom=subjIdx!==-1?subjIdx+subjMark.length:0;
+  const objIdx=result.indexOf(obj,searchFrom);
+  if(objIdx!==-1){
+    result=result.slice(0,objIdx)+objMark+result.slice(objIdx+obj.length);
+  }
+  return result;
+}
+
+function buildJJQ(){
+  document.getElementById('jjqArea').innerHTML=JJQ_DATA.map((q,qi)=>{
+    const ownerOptsHTML=q.owners.map(o=>`<button class="jjq-owner-btn" id="jjqOwner_${qi}_${o}" onclick="jjqPickOwner(${qi},'${o}')">${o}</button>`).join('');
+    return `<div class="jjq-q">
+      <div><span class="jjq-qnum">${qi+1}</span><span class="jjq-hanzi">${jjqHighlight(q.h,q.subj,q.obj)}</span></div>
+      <div class="jjq-owner-label">🔑 Chủ sở hữu là ai?</div>
+      <div class="jjq-owner-opts">${ownerOptsHTML}</div>
+      <div class="jjq-owner-fb" id="jjqOwnerFb_${qi}"></div>
+      <div class="jjq-translate-row" id="jjqTransRow_${qi}">
+        <textarea class="jjq-input" id="jjqTrans_${qi}" placeholder="Dịch câu sang tiếng Việt…"></textarea>
+        <div class="jjq-ref-row">
+          <button class="btn-reveal" onclick="jjqToggleRef(${qi})" id="jjqRefBtn_${qi}">💡 Xem đáp án tham khảo</button>
+        </div>
+        <div class="jjq-ref-box" id="jjqRefBox_${qi}">📌 Tham khảo: ${q.ref}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function jjqPickOwner(qi,owner){
+  const q=JJQ_DATA[qi];
+  if(jjqState[qi].pickedOwner!==null)return; // lock after first pick
+  jjqState[qi].pickedOwner=owner;
+  const isCorrect=(owner===q.correctOwner);
+  q.owners.forEach(o=>{
+    const btn=document.getElementById(`jjqOwner_${qi}_${o}`);
+    btn.classList.add('picked');
+    if(o===owner){
+      btn.classList.add(isCorrect?'right':'wrong');
+    }
+    if(!isCorrect && o===q.correctOwner){
+      btn.classList.add('right');
+    }
+    btn.style.pointerEvents='none';
+  });
+  const fb=document.getElementById(`jjqOwnerFb_${qi}`);
+  fb.classList.add('show');
+  if(isCorrect){
+    fb.classList.add('ok');
+    fb.textContent='✓ Đúng rồi! Bây giờ hãy dịch câu sang tiếng Việt.';
+    playSuccess();
+  } else {
+    fb.classList.add('no');
+    fb.textContent=`✗ Chưa đúng. Người sở hữu đồ vật là "${q.correctOwner}". Hãy dịch câu sang tiếng Việt nhé.`;
+    playWrong();
+  }
+  // reveal translate row regardless, so learning continues
+  document.getElementById(`jjqTransRow_${qi}`).classList.add('show');
+}
+
+function jjqToggleRef(qi){
+  const box=document.getElementById('jjqRefBox_'+qi);
+  const btn=document.getElementById('jjqRefBtn_'+qi);
+  const showing=box.classList.contains('show');
+  box.classList.toggle('show',!showing);
+  btn.textContent=showing?'💡 Xem đáp án tham khảo':'🙈 Ẩn đáp án tham khảo';
+}
+
+// ══════════════════════════════════
+// PART 4: 左右 — translate VN to ZH
+// ══════════════════════════════════
+const ZY_DATA=[
+  {vn:'Anh ấy khoảng 20 tuổi.',ref:'他二十岁左右。'},
+  {vn:'Trên bàn có khoảng 6 chai nước ngọt.',ref:'桌子上有六瓶饮料左右。'},
+  {vn:'Chiếc laptop này khoảng ba nghìn tệ.',ref:'这个笔记本电脑三千块钱左右。'},
+  {vn:'Cuộc họp hôm nay khoảng 3 giờ thì bắt đầu.',ref:'今天的会议三点左右就开始。'},
+  {vn:'Tôi ngồi tàu điện ngầm khoảng 1 tiếng thì tới nơi.',ref:'我坐地铁一个小时左右就到。'},
+];
+
+function buildZY(){
+  document.getElementById('zySummary').innerHTML='';
+  document.getElementById('zyArea').innerHTML=ZY_DATA.map((q,qi)=>`
+    <div class="zy-q">
+      <div><span class="zy-qnum">${qi+1}</span><span class="zy-vn">${q.vn}</span></div>
+      <textarea class="zy-input" id="zyInput_${qi}" placeholder="Viết câu tiếng Trung của bạn vào đây…"></textarea>
+      <div class="zy-fb" id="zyFb_${qi}"></div>
+      <div class="zy-ref-row" id="zyRefRow_${qi}" style="display:none">
+        <button class="btn-reveal" onclick="zyToggleRef(${qi})" id="zyRefBtn_${qi}">💡 Xem đáp án tham khảo</button>
+        <div class="zy-ref-box" id="zyRefBox_${qi}">📌 Tham khảo: ${q.ref}</div>
+      </div>
+    </div>`).join('');
+}
+
+function zySubmitAll(){
+  let right=0;
+  ZY_DATA.forEach((q,qi)=>{
+    const input=document.getElementById('zyInput_'+qi);
+    const val=input.value;
+    const ok=normalizeZh(val)===normalizeZh(q.ref);
+    input.classList.remove('zy-correct','zy-wrong');
+    const fb=document.getElementById('zyFb_'+qi);
+    const refRow=document.getElementById('zyRefRow_'+qi);
+    fb.classList.add('show');
+    if(ok){
+      input.classList.add('zy-correct');
+      fb.className='zy-fb show ok';
+      fb.textContent='✓ Chính xác!';
+      refRow.style.display='none';
+      right++;
+    } else {
+      input.classList.add('zy-wrong');
+      fb.className='zy-fb show no';
+      fb.textContent='✗ Chưa đúng. Hãy thử lại hoặc xem đáp án tham khảo.';
+      refRow.style.display='block';
+      document.getElementById('zyRefBox_'+qi).classList.remove('show');
+      document.getElementById('zyRefBtn_'+qi).textContent='💡 Xem đáp án tham khảo';
+    }
+  });
+  const total=ZY_DATA.length;
+  const pct=Math.round(right/total*100);
+  document.getElementById('zySummary').innerHTML=`<div class="zy-summary">
+    <div class="zy-summary-score">${right} / ${total}</div>
+    <div class="zy-summary-lbl">${pct===100?'🎉 Hoàn hảo! Bạn đã nắm vững cách dùng 左右!':pct>=70?'👍 Khá tốt! Xem lại các câu sai nhé.':'💪 Hãy xem đáp án tham khảo và thử lại nhé!'}</div>
+  </div>`;
+  if(pct===100){
+    playSuccess();
+    fireConfetti();
+  } else {
+    playWrong();
+  }
+}
+
+function zyResetAll(){
+  buildZY();
+}
+
+function zyToggleRef(qi){
+  const box=document.getElementById('zyRefBox_'+qi);
+  const btn=document.getElementById('zyRefBtn_'+qi);
+  const showing=box.classList.contains('show');
+  box.classList.toggle('show',!showing);
+  btn.textContent=showing?'💡 Xem đáp án tham khảo':'🙈 Ẩn đáp án tham khảo';
+}
+
+// ══════════════════════════════════
+// PART 5: 把字句 — convert sentences to 把-structure
+// ══════════════════════════════════
+const BA_DATA=[
+  {h:'他洗好了衣服。',ref:'他把衣服洗好了。'},
+  {h:'我放在桌子上手机。',ref:'我把手机放在桌子上了。'},
+  {h:'我喝完了这杯水。',ref:'我把这杯水喝完了。'},
+  {h:'我忘了爸爸的生日。',ref:'我把爸爸的生日忘了。'},
+  {h:'你能还给我手机吗？',ref:'你能把手机还给我吗？'},
+  {h:'我关上空调了。',ref:'我把空调关上了。'},
+];
+
+function normalizeZh(s){
+  // strip whitespace and common punctuation variants for lenient matching
+  return s.trim()
+    .replace(/[？?]/g,'？')
+    .replace(/[。.]/g,'。')
+    .replace(/\s+/g,'');
+}
+
+function buildBA(){
+  document.getElementById('baSummary').innerHTML='';
+  document.getElementById('baArea').innerHTML=BA_DATA.map((q,qi)=>`
+    <div class="ba-q">
+      <div><span class="ba-qnum">${qi+1}</span><span class="ba-orig">${q.h}</span></div>
+      <textarea class="ba-input" id="baInput_${qi}" placeholder="Viết câu chữ 把 của bạn vào đây…"></textarea>
+      <div class="ba-fb" id="baFb_${qi}"></div>
+      <div class="ba-ref-row" id="baRefRow_${qi}" style="display:none">
+        <button class="btn-reveal" onclick="baToggleRef(${qi})" id="baRefBtn_${qi}">💡 Xem đáp án tham khảo</button>
+        <div class="ba-ref-box" id="baRefBox_${qi}">📌 Tham khảo: ${q.ref}</div>
+      </div>
+    </div>`).join('');
+}
+
+function baSubmitAll(){
+  let right=0;
+  BA_DATA.forEach((q,qi)=>{
+    const input=document.getElementById('baInput_'+qi);
+    const val=input.value;
+    const ok=normalizeZh(val)===normalizeZh(q.ref);
+    input.classList.remove('ba-correct','ba-wrong');
+    const fb=document.getElementById('baFb_'+qi);
+    const refRow=document.getElementById('baRefRow_'+qi);
+    fb.classList.add('show');
+    if(ok){
+      input.classList.add('ba-correct');
+      fb.className='ba-fb show ok';
+      fb.textContent='✓ Chính xác!';
+      refRow.style.display='none';
+      right++;
+    } else {
+      input.classList.add('ba-wrong');
+      fb.className='ba-fb show no';
+      fb.textContent='✗ Chưa đúng. Hãy thử lại hoặc xem đáp án tham khảo.';
+      refRow.style.display='block';
+      // collapse ref box itself, only the button shows initially
+      document.getElementById('baRefBox_'+qi).classList.remove('show');
+      document.getElementById('baRefBtn_'+qi).textContent='💡 Xem đáp án tham khảo';
+    }
+  });
+  const total=BA_DATA.length;
+  const pct=Math.round(right/total*100);
+  document.getElementById('baSummary').innerHTML=`<div class="ba-summary">
+    <div class="ba-summary-score">${right} / ${total}</div>
+    <div class="ba-summary-lbl">${pct===100?'🎉 Hoàn hảo! Bạn đã nắm vững câu chữ 把!':pct>=70?'👍 Khá tốt! Xem lại các câu sai nhé.':'💪 Hãy xem đáp án tham khảo và thử lại nhé!'}</div>
+  </div>`;
+  if(pct===100){
+    playSuccess();
+    fireConfetti();
+  } else {
+    playWrong();
+  }
+}
+
+function baResetAll(){
+  buildBA();
+}
+
+function baToggleRef(qi){
+  const box=document.getElementById('baRefBox_'+qi);
+  const btn=document.getElementById('baRefBtn_'+qi);
+  const showing=box.classList.contains('show');
+  box.classList.toggle('show',!showing);
+  btn.textContent=showing?'💡 Xem đáp án tham khảo':'🙈 Ẩn đáp án tham khảo';
+}
+
+// ── INIT ──
+buildMatch();
+buildFIB();
+buildJJQ();
+buildZY();
+buildBA();
+</script>
+</body>
+</html>
