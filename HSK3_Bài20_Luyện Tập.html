@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK · Bài 20 · 我被他影响了</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=Noto+Serif+SC:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pur:     #c084fc;
+  --pur-d:   #7e22ce;
+  --pur-l:   #f3e8ff;
+  --pur-p:   #faf5ff;
+  --rose:    #fb7185;
+  --rose-d:  #be123c;
+  --rose-l:  #ffe4e6;
+  --lilac:   #e879f9;
+  --lilac-l: #fdf4ff;
+  --lav:     #a78bfa;
+  --lav-d:   #6d28d9;
+  --lav-l:   #ede9fe;
+  --pink:    #f9a8d4;
+  --pink-d:  #be185d;
+  --pink-l:  #fce7f3;
+  --mint:    #34d399;
+  --mint-l:  #d1fae5;
+  --gold:    #fbbf24;
+  --gold-l:  #fef3c7;
+  --coral:   #f43f5e;
+  --cloud:   #ffffff;
+  --bg:      #fdf4ff;
+  --navy:    #2d1457;
+  --muted:   #9d7ecb;
+  --border:  #e9d5ff;
+  --sh:      0 8px 32px rgba(192,132,252,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden;min-height:100vh}
+
+/* Romantic purple bg */
+body::before{content:'';position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse 65% 50% at 0% 0%, rgba(192,132,252,.28) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(249,168,212,.22) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 35% at 60% 30%, rgba(232,121,249,.14) 0%, transparent 55%),
+    linear-gradient(150deg, #fdf4ff 0%, #f5f3ff 50%, #fff0f6 100%)}
+
+/* Floating hearts & stars */
+.sparkles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sp{position:absolute;animation:floatSp linear infinite}
+@keyframes floatSp{
+  0%{transform:translateY(100vh) rotate(0deg) scale(0);opacity:0}
+  10%{opacity:.7;transform:translateY(85vh) rotate(36deg) scale(1)}
+  90%{opacity:.7}
+  100%{transform:translateY(-60px) rotate(360deg) scale(.8);opacity:0}
+}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:rgba(253,244,255,.92);
+  backdrop-filter:blur(16px);border-bottom:2px solid var(--border);
+  padding:0 20px;display:flex;align-items:center;gap:8px;height:58px;flex-wrap:wrap}
+.nav-brand{font-family:'Quicksand',sans-serif;font-weight:800;font-size:15px;
+  background:linear-gradient(135deg,var(--pur-d),var(--rose-d));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-right:8px;white-space:nowrap}
+.nav-btn{padding:7px 16px;border-radius:30px;border:none;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;transition:all .2s;white-space:nowrap;
+  opacity:.5;pointer-events:none}
+.nav-btn.unlocked{opacity:1;pointer-events:auto}
+.nb1{background:var(--pur-l);color:var(--pur-d)}
+.nb2{background:var(--pink-l);color:var(--pink-d)}
+.nb3{background:var(--lav-l);color:var(--lav-d)}
+.nb4{background:var(--gold-l);color:#92400e}
+.lock-icon{font-size:11px;margin-left:3px}
+.nav-btn.unlocked:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+
+/* HERO */
+.hero{text-align:center;padding:62px 24px 46px;position:relative}
+.hero-icon{font-size:52px;margin-bottom:8px;display:inline-block;animation:heartbeat 1.6s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.15)}60%{transform:scale(1.05)}}
+.hero-badge{display:inline-block;padding:6px 20px;border-radius:30px;
+  background:linear-gradient(90deg,var(--pur),var(--rose));
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.hero-zh{font-family:'Noto Serif SC',serif;font-size:clamp(24px,4vw,40px);
+  color:var(--navy);margin-bottom:8px;font-weight:700}
+.hero-vn{font-size:15px;font-weight:700;color:var(--pur-d)}
+.hero-note{margin-top:18px;background:rgba(255,255,255,.8);border-radius:16px;
+  padding:13px 22px;display:inline-block;font-size:13px;color:var(--muted);
+  border:2px solid var(--border);max-width:520px;line-height:1.6}
+.hero-note b{color:var(--pur-d)}
+.hero-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.hero-chip{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;
+  background:#fff;border:2px solid var(--border);color:var(--muted)}
+
+/* SECTIONS */
+.sec{max-width:820px;margin:0 auto;padding:46px 20px;display:none;position:relative;z-index:1}
+.sec.active-sec{display:block}
+.sec-hd{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.sec-badge{width:50px;height:50px;border-radius:16px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.sb1{background:linear-gradient(135deg,var(--pur),var(--lilac))}
+.sb2{background:linear-gradient(135deg,var(--pink),var(--rose))}
+.sb3{background:linear-gradient(135deg,var(--lav),var(--pur))}
+.sec-hd h2{font-family:'Quicksand',sans-serif;font-weight:700;font-size:18px;color:var(--navy)}
+.sec-hd p{font-size:13px;color:var(--muted);margin-top:3px}
+
+/* ═══ QUIZ ═══ */
+.quiz-outer{background:var(--cloud);border-radius:28px;padding:36px 32px;
+  box-shadow:var(--sh);border:2px solid var(--border);
+  animation:cardIn .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+
+/* Streak dots */
+.streak-row{display:flex;justify-content:center;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.streak-dot{width:15px;height:15px;border-radius:50%;background:var(--border);transition:background .3s}
+.streak-dot.done-ok{background:var(--mint)}
+.streak-dot.done-no{background:var(--coral)}
+.streak-dot.done-skip{background:var(--gold)}
+.streak-dot.current{background:var(--pur);animation:pulse-dot 1s ease infinite}
+@keyframes pulse-dot{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* Progress */
+.qprog-row{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.qprog-track{flex:1;height:8px;background:var(--pur-l);border-radius:8px;overflow:hidden}
+.qprog-fill{height:100%;border-radius:8px;transition:width .4s ease;
+  background:linear-gradient(90deg,var(--pur),var(--rose))}
+.qprog-txt{font-size:13px;font-weight:800;color:var(--pur-d);white-space:nowrap}
+
+/* Timer */
+.timer-row{display:flex;justify-content:center;margin-bottom:22px}
+.timer-ring-wrap{position:relative;width:64px;height:64px}
+.timer-svg{transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:var(--pur-l);stroke-width:5}
+.timer-fill{fill:none;stroke:var(--pur-d);stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:175.9;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear,stroke .3s}
+.timer-fill.urgent{stroke:var(--coral)}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:900;color:var(--pur-d)}
+.timer-num.urgent{color:var(--coral)}
+
+/* Question */
+.q-meaning{text-align:center;margin-bottom:28px}
+.q-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:10px}
+.q-viet{font-size:26px;font-weight:800;color:var(--navy);line-height:1.3}
+.q-type{font-size:12px;font-weight:700;color:var(--pur-d);
+  background:var(--pur-l);display:inline-block;padding:3px 12px;border-radius:20px;margin-top:8px}
+
+/* Options */
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.q-opts{grid-template-columns:1fr}}
+.q-opt{padding:16px 20px;border-radius:18px;border:2.5px solid var(--border);
+  background:var(--cloud);cursor:pointer;transition:all .2s;text-align:center}
+.q-opt:hover{border-color:var(--pur);background:var(--pur-p);transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(192,132,252,.18)}
+.q-opt-zh{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:700;color:var(--navy);display:block}
+.q-opt-py{font-size:12px;font-weight:800;color:var(--pur-d);display:block;margin-top:3px}
+.q-opt.correct{border-color:var(--mint);background:var(--mint-l);animation:pop .35s;pointer-events:none}
+.q-opt.wrong{border-color:var(--coral);background:#ffe4e9;animation:shake .3s;pointer-events:none}
+.q-opt.reveal{border-color:var(--mint);background:var(--mint-l);pointer-events:none}
+.q-opt.disabled{pointer-events:none;opacity:.6}
+.q-opt.timeout{border-color:var(--gold);background:var(--gold-l);pointer-events:none}
+
+/* Feedback */
+.q-fb{text-align:center;margin-top:18px;padding:11px 18px;border-radius:14px;
+  font-size:14px;font-weight:800;min-height:44px;display:flex;
+  align-items:center;justify-content:center;gap:8px}
+.q-fb.ok{background:var(--mint-l);color:#065f46}
+.q-fb.no{background:#ffe4e9;color:var(--coral)}
+.q-fb.skip{background:var(--gold-l);color:#92400e}
+
+/* Result */
+.result-screen{text-align:center;padding:50px 24px;animation:cardIn .4s ease}
+.res-emoji{font-size:68px;margin-bottom:10px}
+.res-title{font-family:'Quicksand',sans-serif;font-size:26px;font-weight:800;
+  background:linear-gradient(135deg,var(--pur-d),var(--rose-d));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.res-score{font-size:58px;font-weight:900;color:var(--pur-d);line-height:1}
+.res-sub{font-size:14px;color:var(--muted);margin-top:8px}
+.res-breakdown{display:flex;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.res-bd{padding:10px 18px;border-radius:16px;font-size:13px;font-weight:800}
+.res-bd.ok{background:var(--mint-l);color:#065f46}
+.res-bd.no{background:#ffe4e9;color:var(--coral)}
+.res-bd.sk{background:var(--gold-l);color:#92400e}
+.res-note{border-radius:14px;padding:14px 22px;margin-top:20px;font-size:13px;
+  font-weight:700;border:2px dashed}
+.res-note.fail{background:rgba(244,63,94,.07);border-color:var(--coral);color:var(--rose-d)}
+.res-note.pass{background:rgba(52,211,153,.07);border-color:var(--mint);color:#065f46}
+.btn-retry{display:inline-block;margin-top:18px;padding:13px 32px;border-radius:30px;border:none;
+  background:linear-gradient(135deg,var(--pur),var(--rose));color:#fff;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .2s}
+.btn-retry:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(192,132,252,.35)}
+.btn-next-sec{display:none;margin-left:12px;padding:13px 32px;border-radius:30px;border:none;
+  background:linear-gradient(135deg,var(--lav),var(--pur));color:#fff;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .2s}
+.btn-next-sec.show{display:inline-block}
+.btn-next-sec:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(167,139,250,.35)}
+
+/* Locked */
+.locked-msg{text-align:center;padding:60px 24px;background:var(--cloud);
+  border-radius:24px;box-shadow:var(--sh);border:2px solid var(--border)}
+.locked-msg .lock-big{font-size:60px;margin-bottom:12px}
+.locked-msg p{font-size:15px;color:var(--muted);font-weight:700;line-height:1.7}
+.locked-msg b{color:var(--pur-d)}
+
+/* Content placeholder */
+.content-box{background:var(--cloud);border-radius:22px;padding:28px;
+  box-shadow:var(--sh);border:2px solid var(--border)}
+.content-box h3{font-family:'Quicksand',sans-serif;font-weight:700;font-size:17px;
+  margin-bottom:12px;color:var(--navy)}
+
+.gr3-hint-btn{padding:5px 14px;border-radius:16px;border:2px dashed var(--pur);
+  background:var(--pur-p);color:var(--pur-d);font-family:'Nunito',sans-serif;
+  font-size:12px;font-weight:800;cursor:pointer;transition:all .2s;margin-bottom:6px}
+.gr3-hint-btn:hover{background:var(--lav-l);border-color:var(--lav-d)}
+.gr3-hint-text{background:var(--lav-l);border-radius:10px;padding:8px 14px;
+  font-size:13px;font-weight:700;color:var(--lav-d);
+  border:1.5px solid var(--lav);animation:fadeIn .25s ease;margin-bottom:6px}
+
+/* ═══ GRAMMAR 被 ═══ */
+.gram-box{background:var(--cloud);border-radius:22px;padding:26px 28px;
+  box-shadow:var(--sh);border:2px solid var(--border)}
+.gram-title{font-size:17px;font-weight:800;color:var(--pur-d);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px}
+.gram-formula{background:var(--pur-p);border-radius:14px;padding:16px 20px;
+  border-left:5px solid var(--pur);margin-bottom:14px;
+  font-size:15px;font-weight:700;color:var(--navy);line-height:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gf-key{background:var(--pur);color:#fff;padding:3px 14px;border-radius:20px;font-size:17px}
+.gf-sub{background:var(--lav-l);color:var(--lav-d);padding:3px 12px;border-radius:20px;font-size:13px;font-weight:800}
+.gram-note{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:12px;
+  background:var(--bg);border-radius:12px;padding:12px 16px}
+.gram-note b{color:var(--pur-d)}
+
+.gram-example-title{font-size:14px;font-weight:800;color:var(--pur-d);margin:18px 0 12px}
+.gram-arrow-demo{border:2px solid var(--border);border-radius:18px;overflow:hidden}
+.gad-row{display:flex;align-items:center;gap:14px;padding:16px 22px}
+.gad-row.active-sent{background:var(--lav-l)}
+.gad-row.passive-sent{background:#fff1f5}
+.gad-label{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800;flex-shrink:0}
+.gad-label.act{background:var(--lav);color:#fff}
+.gad-label.pas{background:var(--rose);color:#fff}
+.gad-sent{font-family:'Noto Serif SC',serif;font-size:22px;font-weight:700;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gad-subj{color:var(--pur-d);background:var(--lav-l);padding:2px 8px;border-radius:8px}
+.gad-obj{color:var(--rose-d);background:#ffe4e6;padding:2px 8px;border-radius:8px}
+.gad-verb{color:var(--navy)}
+.gad-bei{color:#fff;background:var(--pur);padding:2px 10px;border-radius:8px;font-size:20px}
+.gad-arrows{background:#f9f5ff;padding:12px 22px}
+.gad-arrow-line{display:flex;gap:30px;flex-wrap:wrap}
+.gad-arrow-item{display:flex;align-items:center;gap:10px}
+.arr-line{width:40px;height:3px;border-radius:3px}
+.arr-line::after{content:'→';display:block;margin-top:-10px;font-size:18px;font-weight:800}
+.obj-color{background:var(--rose);}
+.obj-color::after{color:var(--rose-d)}
+.subj-color{background:var(--lav)}
+.subj-color::after{color:var(--pur-d)}
+.arr-label{font-size:12px;color:var(--muted);line-height:1.5;font-weight:700}
+.arr-label b{color:var(--navy)}
+
+/* Translation input */
+.trans-list{display:flex;flex-direction:column;gap:16px}
+.trans-item{background:var(--pur-p);border-radius:16px;padding:18px 20px;
+  border:2px solid var(--border);transition:border-color .2s}
+.trans-item:focus-within{border-color:var(--pur)}
+.trans-num-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.trans-num{display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--pur),var(--rose));color:#fff;font-size:12px;font-weight:800}
+.trans-q{font-family:'Noto Serif SC',serif;font-size:17px;color:var(--navy);line-height:1.6}
+.trans-arr{font-size:18px;color:var(--pur-d);margin:0 4px}
+.trans-input{width:100%;padding:10px 14px;border-radius:12px;
+  border:2.5px solid var(--border);font-family:'Noto Serif SC',serif;
+  font-size:16px;outline:none;transition:border .2s;color:var(--navy);background:var(--cloud)}
+.trans-input:focus{border-color:var(--pur)}
+.trans-ans{display:none;margin-top:10px;background:var(--cloud);border-radius:12px;
+  padding:10px 14px;border:2px solid var(--border)}
+.trans-ans.show{display:block;animation:fadeIn .3s ease}
+.trans-ans-label{font-size:11px;font-weight:800;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.trans-ans-text{font-family:'Noto Serif SC',serif;font-size:16px;color:var(--pur-d);font-weight:700}
+.trans-ans-note{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ═══ FILL BLANK ═══ */
+.fill-wb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;
+  background:var(--pur-p);border-radius:14px;padding:14px 18px;border:2px solid var(--border)}
+.fill-wb-label{width:100%;font-size:11px;font-weight:800;color:var(--pur-d);
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.fill-pill{padding:6px 16px;border-radius:20px;background:var(--cloud);
+  color:var(--navy);font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;
+  border:2px solid var(--border);box-shadow:0 2px 8px rgba(192,132,252,.08)}
+.fill-ex-list{display:flex;flex-direction:column;gap:13px}
+.fill-ex-item{background:var(--pur-p);border-radius:15px;padding:15px 20px;
+  border:2px solid var(--border);transition:border-color .2s}
+.fill-ex-item:focus-within{border-color:var(--pur)}
+.fill-sent{font-family:'Noto Serif SC',serif;font-size:17px;line-height:2.3;
+  display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.fill-num{display:inline-flex;align-items:center;justify-content:center;
+  width:25px;height:25px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pur),var(--rose));
+  color:#fff;font-size:12px;font-weight:800;margin-right:7px;flex-shrink:0}
+.fill-inp{border:none;border-bottom:2.5px solid var(--pur);padding:2px 6px;
+  font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;
+  color:var(--pur-d);background:transparent;outline:none;text-align:center;min-width:72px;
+  transition:border-color .2s}
+.fill-inp:focus{border-color:var(--rose-d)}
+.fill-fb{font-size:15px;margin-left:4px;vertical-align:middle}
+.fill-dialog-block{display:flex;flex-direction:column;gap:4px}
+.fill-dial-row{font-family:'Noto Serif SC',serif;font-size:16px;line-height:2.2;
+  display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.spk{font-weight:800;margin-right:4px;flex-shrink:0}
+.spk.a{color:var(--pur-d)}
+.spk.b{color:var(--rose-d)}
+.fill-divider{height:2px;background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:22px 0}
+.fill-action-row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;align-items:center}
+.btn-fill-chk{padding:11px 28px;border-radius:30px;border:none;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;transition:all .2s;
+  background:linear-gradient(135deg,var(--pur),var(--rose));color:#fff}
+.btn-fill-chk:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(192,132,252,.35)}
+.btn-fill-rst{padding:11px 24px;border-radius:30px;border:none;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;transition:all .2s;
+  background:var(--lav-l);color:var(--lav-d)}
+.btn-fill-rst:hover{transform:translateY(-2px);background:var(--lav);color:#fff}
+.fill-score-chip{padding:8px 18px;border-radius:20px;border:2px solid var(--border);
+  background:var(--cloud);font-size:14px;font-weight:800}
+.fill-score-chip.pass{color:var(--mint);border-color:var(--mint)}
+.fill-score-chip.fail{color:var(--coral);border-color:var(--coral)}
+/* ═══ MATCHING EXERCISE ═══ */
+.match-wrap{background:var(--cloud);border-radius:24px;padding:30px 28px;
+  box-shadow:var(--sh);border:2px solid var(--border)}
+.match-desc{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:20px;
+  background:var(--pur-p);border-radius:12px;padding:12px 18px;
+  display:flex;align-items:center;gap:10px}
+.match-score-bar{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.match-prog-track{flex:1;height:8px;background:var(--pur-l);border-radius:8px;overflow:hidden}
+.match-prog-fill{height:100%;border-radius:8px;transition:width .4s ease;
+  background:linear-gradient(90deg,var(--pur),var(--rose))}
+.match-prog-txt{font-size:13px;font-weight:800;color:var(--pur-d);white-space:nowrap}
+
+.two-col-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;align-items:start}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-col-label{font-size:11px;font-weight:800;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px;padding-left:4px}
+
+.match-item{padding:14px 18px;border-radius:16px;border:2.5px solid var(--border);
+  background:var(--pur-p);cursor:pointer;transition:all .2s;
+  display:flex;flex-direction:column;gap:3px;user-select:none}
+.match-item:hover{border-color:var(--pur);background:var(--pur-l);transform:translateY(-2px);
+  box-shadow:0 4px 14px rgba(192,132,252,.2)}
+.match-item.selected{border-color:var(--lav);background:var(--lav-l);
+  box-shadow:0 0 0 3px rgba(167,139,250,.3);transform:scale(1.03)}
+.match-item.matched{border-color:var(--mint);background:var(--mint-l);
+  pointer-events:none;animation:pop .35s}
+.match-item.wrong-flash{border-color:var(--coral);background:var(--rose-l);animation:shake .3s}
+.match-item.disabled{opacity:.35;pointer-events:none}
+.mi-zh{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;color:var(--navy);white-space:nowrap}
+.mi-py{font-size:12px;font-weight:800;color:var(--pur-d)}
+.match-check{margin-left:auto;font-size:16px;opacity:0;transition:opacity .3s}
+.match-item.matched .match-check{opacity:1}
+
+.match-result{margin-top:22px;text-align:center;font-size:16px;font-weight:800;
+  min-height:26px;padding:8px 0}
+.match-result.pass{color:var(--mint)}
+.match-result.fail{color:var(--coral)}
+.btn-match-reset{display:block;margin:14px auto 0;padding:10px 28px;border-radius:30px;border:none;
+  background:linear-gradient(135deg,var(--coral),#ff8a8a);color:#fff;
+  font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;font-size:13px;transition:all .2s}
+.btn-match-reset:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(244,63,94,.3)}
+
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--pur);border-radius:5px}
+</style>
+</head>
+<body>
+
+<!-- Sparkles -->
+<div class="sparkles" id="sparkles"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-brand">💜 HSK · Bài 20</span>
+  <button class="nav-btn nb1 unlocked" id="nav-vocab" onclick="showSec('vocab')">💜 Từ mới</button>
+  <button class="nav-btn nb2" id="nav-fill" onclick="showSec('fill')">🔗 Nối từ <span class="lock-icon">🔒</span></button>
+  <button class="nav-btn nb3" id="nav-gr1" onclick="showSec('gr1')">✏️ Điền từ <span class="lock-icon">🔒</span></button>
+  <button class="nav-btn nb4" id="nav-gr2" onclick="showSec('gr2')">📐 Ngữ pháp 被 <span class="lock-icon">🔒</span></button>
+  <button class="nav-btn nb1" id="nav-gr3" onclick="showSec('gr3')" style="background:var(--lav-l);color:var(--lav-d)">📐 只有…才 <span class="lock-icon">🔒</span></button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-icon">💜</div>
+  <div class="hero-badge">HSK · Bài 20</div>
+  <div class="hero-zh">我被他影响了</div>
+  <div class="hero-vn">Mình chịu ảnh hưởng từ anh ấy</div>
+  <div class="hero-chips">
+    <span class="hero-chip">💜 14 từ vựng</span>
+    <span class="hero-chip">⏱ 10 giây / câu</span>
+    <span class="hero-chip">🔒 Hoàn thành để mở khoá</span>
+  </div>
+  <div class="hero-note">
+    <b>📌 Lưu ý:</b> Phải trả lời đúng <b>toàn bộ 14/14 câu</b> mới mở khoá được các phần tiếp theo.<br>
+    Chọn sai hoặc hết giờ → qua câu tiếp theo, không được sửa!
+  </div>
+</div>
+
+<!-- ════ TỪ MỚI ════ -->
+<section class="sec active-sec" id="vocab">
+  <div class="sec-hd">
+    <div class="sec-badge sb1">💜</div>
+    <div>
+      <h2>Ôn từ mới · Nhìn nghĩa → Chọn chữ Hán</h2>
+      <p>Mỗi câu đếm ngược 10 giây · Chọn sai / hết giờ → qua câu tiếp theo ngay!</p>
+    </div>
+  </div>
+  <div id="vocab-area"></div>
+</section>
+
+<!-- ════ ĐIỀN TỪ (placeholder) ════ -->
+<section class="sec" id="fill">
+  <div class="sec-hd">
+    <div class="sec-badge sb2">✏️</div>
+    <div><h2>Nối động từ và tân ngữ</h2><p>把动词和宾语连起来 · Nối đúng tất cả các cặp</p></div>
+  </div>
+  <div id="fill-area">
+    <div class="locked-msg" id="fill-locked" style="display:none">
+      <div class="lock-big">🔒</div>
+      <p>Hãy <b>hoàn thành phần Từ mới</b> trước nhé!<br>Đúng 14/14 mới mở khoá được.</p>
+    </div>
+    <div id="fill-content" style="display:none">
+      <div class="match-wrap">
+        <div class="match-desc">
+          <span style="font-size:18px">🔗</span>
+          Nhấp một động từ bên trái, rồi nhấp tân ngữ bên phải để nối cặp đúng.
+        </div>
+        <div class="match-score-bar">
+          <div class="match-prog-track"><div class="match-prog-fill" id="mp-fill" style="width:0%"></div></div>
+          <span class="match-prog-txt" id="mp-txt">Đúng: 0 / 6</span>
+        </div>
+        <div class="two-col-grid" id="match-grid">
+          <!-- rendered by JS -->
+        </div>
+        <div class="match-result" id="match-result"></div>
+        <button class="btn-match-reset" onclick="resetMatch()">🔄 Làm lại</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ NGỮ PHÁP (placeholder) ════ -->
+<section class="sec" id="gr1">
+  <div class="sec-hd">
+    <div class="sec-badge sb3">📐</div>
+    <div><h2>Điền từ thích hợp vào chỗ trống</h2><p>Chọn từ đúng và gõ vào ô — không tính giờ</p></div>
+  </div>
+  <div id="gr1-area">
+    <div class="locked-msg" id="gr1-locked" style="display:none">
+      <div class="lock-big">🔒</div>
+      <p>Hãy <b>hoàn thành phần Từ mới</b> trước nhé!<br>Đúng 14/14 mới mở khoá được.</p>
+    </div>
+    <div class="content-box" id="gr1-content" style="display:none">
+
+      <!-- Word bank 1 -->
+      <div class="fill-wb">
+        <div class="fill-wb-label">Từ cho sẵn (Câu 1–5):</div>
+        <span class="fill-pill">成绩</span>
+        <span class="fill-pill">多么</span>
+        <span class="fill-pill">照相机</span>
+        <span class="fill-pill">信用卡</span>
+        <span class="fill-pill">难过</span>
+      </div>
+      <div class="fill-ex-list" id="fl1"></div>
+
+      <div class="fill-divider"></div>
+
+      <!-- Word bank 2 -->
+      <div class="fill-wb">
+        <div class="fill-wb-label">Từ cho sẵn (Câu 6–10):</div>
+        <span class="fill-pill">试</span>
+        <span class="fill-pill">只有</span>
+        <span class="fill-pill">碗</span>
+        <span class="fill-pill">东</span>
+        <span class="fill-pill">关心</span>
+      </div>
+      <div class="fill-ex-list" id="fl2"></div>
+
+      <div class="fill-action-row">
+        <button class="btn-fill-chk" onclick="checkFill3()">✅ Kiểm tra</button>
+        <button class="btn-fill-rst" onclick="resetFill3()">🔄 Làm lại</button>
+        <span class="fill-score-chip" id="f3-score" style="display:none"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ NGỮ PHÁP 被 ════ -->
+<section class="sec" id="gr2">
+  <div class="sec-hd">
+    <div class="sec-badge sb1" style="background:linear-gradient(135deg,#a78bfa,#7e22ce)">📐</div>
+    <div><h2>Ngữ pháp · Câu chữ 被</h2><p>Lý thuyết + Chuyển câu chủ động → câu bị động</p></div>
+  </div>
+  <div id="gr2-area">
+    <div class="locked-msg" id="gr2-locked" style="display:none">
+      <div class="lock-big">🔒</div>
+      <p>Hãy <b>hoàn thành phần Từ mới</b> trước nhé!<br>Đúng 14/14 mới mở khoá được.</p>
+    </div>
+    <div id="gr2-content" style="display:none">
+
+      <!-- THEORY BOX -->
+      <div class="gram-box">
+        <div class="gram-title">📌 Cấu trúc câu chữ 被 (câu bị động)</div>
+        <div class="gram-formula">
+          <span class="gf-sub">Chủ ngữ (người/vật chịu tác động)</span>
+          + <span class="gf-key">被 / 让 / 叫</span>
+          + <span class="gf-sub">Tân ngữ (người thực hiện)</span>
+          + <span class="gf-sub">Động từ + các thành phần khác</span>
+        </div>
+        <div class="gram-note">
+          <b>被</b> mang tính trang trọng, dùng trong văn viết lẫn văn nói.<br>
+          <b>让 / 叫</b> thông dụng hơn trong giao tiếp hàng ngày.<br>
+          Thường dùng để nói về sự việc <b>không mong muốn</b> hoặc bị tác động bởi người khác.
+        </div>
+
+        <!-- Example with arrows -->
+        <div class="gram-example-title">🔄 Ví dụ: Câu chủ động → câu bị động</div>
+        <div class="gram-arrow-demo">
+          <div class="gad-row active-sent">
+            <span class="gad-label act">Chủ động</span>
+            <span class="gad-sent">
+              <span class="gad-subj">弟弟</span>
+              <span class="gad-verb">吃完</span>
+              <span class="gad-obj">蛋糕</span>
+              了
+            </span>
+          </div>
+          <div class="gad-arrows">
+            <div class="gad-arrow-line">
+              <div class="gad-arrow-item">
+                <div class="arr-line obj-color"></div>
+                <div class="arr-label">蛋糕 (tân ngữ)<br>→ thành <b>chủ ngữ</b></div>
+              </div>
+              <div class="gad-arrow-item">
+                <div class="arr-line subj-color"></div>
+                <div class="arr-label">弟弟 (chủ ngữ)<br>→ đứng sau <b>被</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="gad-row passive-sent">
+            <span class="gad-label pas">Bị động</span>
+            <span class="gad-sent">
+              <span class="gad-obj">蛋糕</span>
+              <span class="gad-bei">被</span>
+              <span class="gad-subj">弟弟</span>
+              <span class="gad-verb">吃完</span>
+              了
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSLATION EXERCISE -->
+      <div class="gram-box" style="margin-top:20px">
+        <div class="gram-title">✏️ Luyện tập · Chuyển câu chủ động → câu bị động</div>
+        <div class="gram-note" style="margin-bottom:18px">
+          Có thể dùng <b>被 / 让 / 叫</b> đều được. Đáp án mang tính tham khảo.
+        </div>
+        <div class="trans-list" id="gr2-trans-list"></div>
+        <div class="fill-action-row" style="margin-top:22px">
+          <button class="btn-fill-chk" onclick="submitGr2()">✅ Nộp bài</button>
+          <button class="btn-fill-rst" onclick="resetGr2()">🔄 Làm lại</button>
+        </div>
+        <div id="gr2-submitted" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ NGỮ PHÁP 只有...才 ════ -->
+<section class="sec" id="gr3">
+  <div class="sec-hd">
+    <div class="sec-badge sb1" style="background:linear-gradient(135deg,#c084fc,#e879f9)">📐</div>
+    <div><h2>Ngữ pháp · 只有……才……</h2><p>Lý thuyết + Dịch câu sang tiếng Trung</p></div>
+  </div>
+  <div id="gr3-area">
+    <div class="locked-msg" id="gr3-locked" style="display:none">
+      <div class="lock-big">🔒</div>
+      <p>Hãy <b>hoàn thành phần Từ mới</b> trước nhé!</p>
+    </div>
+    <div id="gr3-content" style="display:none">
+
+      <!-- Theory -->
+      <div class="gram-box">
+        <div class="gram-title">📌 Cấu trúc 只有……才……</div>
+        <div class="gram-formula">
+          <span class="gf-key">只有</span>
+          <span class="gf-sub">Điều kiện</span>
+          ，(Chủ ngữ)
+          <span class="gf-key">才</span>
+          <span class="gf-sub">Kết quả</span>
+        </div>
+        <div class="gram-note">
+          <b>只有……才……</b> = Chỉ khi… mới…<br>
+          Diễn tả điều kiện <b>duy nhất</b> dẫn đến kết quả. Nếu không có điều kiện đó thì kết quả sẽ không xảy ra.<br>
+          Khác với <b>只要……就……</b> (chỉ cần… là…) — chỉ yêu cầu điều kiện đủ, không cần duy nhất.
+        </div>
+        <div class="gram-box" style="background:var(--pur-p);border:2px solid var(--border);box-shadow:none;margin-top:10px;padding:14px 18px">
+          <div style="font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px">
+            只有努力学习，<span style="color:var(--pur-d)">才</span>能取得好成绩。
+          </div>
+          <div style="font-size:13px;color:var(--muted)">Chỉ có chăm chỉ học tập mới có thể đạt được kết quả tốt.</div>
+        </div>
+      </div>
+
+      <!-- Translation exercise -->
+      <div class="gram-box" style="margin-top:20px">
+        <div class="gram-title">✏️ Luyện tập · Dịch sang tiếng Trung</div>
+        <div class="gram-note" style="margin-bottom:18px">Dịch các câu sau sử dụng cấu trúc <b>只有……才……</b></div>
+        <div class="trans-list" id="gr3-trans-list"></div>
+        <div class="fill-action-row" style="margin-top:22px">
+          <button class="btn-fill-chk" onclick="submitGr3()">✅ Nộp bài</button>
+          <button class="btn-fill-rst" onclick="resetGr3()">🔄 Làm lại</button>
+        </div>
+        <div id="gr3-submitted" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ══ AUDIO ══
+const AC=window.AudioContext||window.webkitAudioContext;
+let ac=null;
+function getAC(){if(!ac)ac=new AC();return ac;}
+function playTing(){
+  try{
+    const c=getAC(),o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);
+    o.type='sine';
+    o.frequency.setValueAtTime(880,c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1320,c.currentTime+.12);
+    g.gain.setValueAtTime(.25,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);
+    o.start();o.stop(c.currentTime+.35);
+  }catch(e){}
+}
+function playTeng(){
+  try{
+    const c=getAC();
+    [0,.15].forEach(d=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.connect(g);g.connect(c.destination);
+      o.type='square';o.frequency.setValueAtTime(200,c.currentTime+d);
+      g.gain.setValueAtTime(.18,c.currentTime+d);
+      g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d+.18);
+      o.start(c.currentTime+d);o.stop(c.currentTime+d+.18);
+    });
+  }catch(e){}
+}
+
+// ══ SPARKLES ══
+(function(){
+  const icons=['💜','✨','🌸','💫','⭐','💕','🌟','💗'];
+  const div=document.getElementById('sparkles');
+  for(let i=0;i<20;i++){
+    const s=document.createElement('span');
+    s.className='sp';
+    s.textContent=icons[Math.floor(Math.random()*icons.length)];
+    const left=Math.random()*100;
+    const dur=Math.random()*20+16;
+    const delay=Math.random()*25;
+    const size=Math.random()*14+12;
+    s.style.cssText=`left:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:${delay}s`;
+    div.appendChild(s);
+  }
+})();
+
+// ══ VOCAB DATA ══
+const vocab=[
+  {zh:'照相机',py:'zhào xiàng jī',viet:'Máy ảnh',type:'Danh từ',
+   distractors:[{zh:'电脑',py:'diàn nǎo'},{zh:'手机',py:'shǒu jī'},{zh:'电视',py:'diàn shì'}]},
+  {zh:'被',py:'bèi',viet:'Bị, được (câu bị động)',type:'Giới từ',
+   distractors:[{zh:'把',py:'bǎ'},{zh:'给',py:'gěi'},{zh:'让',py:'ràng'}]},
+  {zh:'难过',py:'nán guò',viet:'Buồn, đau lòng',type:'Tính từ',
+   distractors:[{zh:'难看',py:'nán kàn'},{zh:'开心',py:'kāi xīn'},{zh:'高兴',py:'gāo xìng'}]},
+  {zh:'东',py:'dōng',viet:'Phía Đông',type:'Danh từ',
+   distractors:[{zh:'西',py:'xī'},{zh:'南',py:'nán'},{zh:'北',py:'běi'}]},
+  {zh:'信用卡',py:'xìn yòng kǎ',viet:'Thẻ tín dụng',type:'Danh từ',
+   distractors:[{zh:'银行卡',py:'yín háng kǎ'},{zh:'护照',py:'hù zhào'},{zh:'身份证',py:'shēn fèn zhèng'}]},
+  {zh:'关心',py:'guān xīn',viet:'Quan tâm',type:'Động từ',
+   distractors:[{zh:'关注',py:'guān zhù'},{zh:'担心',py:'dān xīn'},{zh:'小心',py:'xiǎo xīn'}]},
+  {zh:'只有...才',py:'zhǐ yǒu...cái',viet:'Chỉ khi... mới',type:'Cấu trúc',
+   distractors:[{zh:'虽然...但是',py:'suī rán...dàn shì'},{zh:'因为...所以',py:'yīn wèi...suǒ yǐ'},{zh:'如果...就',py:'rú guǒ...jiù'}]},
+  {zh:'成绩',py:'chéng jì',viet:'Thành tích, điểm số',type:'Danh từ',
+   distractors:[{zh:'成功',py:'chéng gōng'},{zh:'分数',py:'fēn shù'},{zh:'结果',py:'jiē guǒ'}]},
+  {zh:'碗',py:'wǎn',viet:'Cái bát',type:'Danh từ',
+   distractors:[{zh:'杯子',py:'bēi zi'},{zh:'盘子',py:'pán zi'},{zh:'筷子',py:'kuài zi'}]},
+  {zh:'分',py:'fēn',viet:'Phân biệt',type:'Động từ',
+   distractors:[{zh:'分钟',py:'fēn zhōng'},{zh:'区别',py:'qū bié'},{zh:'分开',py:'fēn kāi'}]},
+  {zh:'解决',py:'jiě jué',viet:'Giải quyết',type:'Động từ',
+   distractors:[{zh:'决定',py:'jué dìng'},{zh:'完成',py:'wán chéng'},{zh:'处理',py:'chǔ lǐ'}]},
+  {zh:'试',py:'shì',viet:'Thử',type:'Động từ',
+   distractors:[{zh:'试验',py:'shì yàn'},{zh:'考试',py:'kǎo shì'},{zh:'测试',py:'cè shì'}]},
+  {zh:'真正',py:'zhēn zhèng',viet:'Thực sự, thật sự',type:'Phó từ',
+   distractors:[{zh:'真的',py:'zhēn de'},{zh:'确实',py:'què shí'},{zh:'非常',py:'fēi cháng'}]},
+  {zh:'多么',py:'duō me',viet:'Mấy, bao nhiêu (mức độ cao)',type:'Phó từ',
+   distractors:[{zh:'怎么',py:'zěn me'},{zh:'多少',py:'duō shao'},{zh:'那么',py:'nà me'}]},
+];
+
+// ══ STATE ══
+let quizQ=[], qIdx=0, results=[], timerInt=null, timeLeft=10, answered=false, vocabPassed=false;
+let unlockedSecs=new Set(['vocab']);
+
+// ══ NAV ══
+function showSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active-sec'));
+  document.getElementById(id).classList.add('active-sec');
+  if(!unlockedSecs.has(id)){
+    // show locked
+    ['fill','gr1'].forEach(k=>{
+      const lk=document.getElementById(k+'-locked');
+      const ct=document.getElementById(k+'-content');
+      if(lk) lk.style.display='none';
+      if(ct) ct.style.display='none';
+    });
+    const lk=document.getElementById(id+'-locked');
+    if(lk) lk.style.display='block';
+  } else {
+    const ct=document.getElementById(id+'-content');
+    const lk=document.getElementById(id+'-locked');
+    if(ct) ct.style.display='block';
+    if(lk) lk.style.display='none';
+    if(id==='fill') initMatch();
+    if(id==='gr1') renderFill3();
+    if(id==='gr2') renderGr2();
+    if(id==='gr3') renderGr3();
+  }
+  updateNavUI();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateNavUI(){
+  ['vocab','fill','gr1','gr2','gr3'].forEach(k=>{
+    const btn=document.getElementById('nav-'+k);
+    if(!btn) return;
+    const lock=btn.querySelector('.lock-icon');
+    if(unlockedSecs.has(k)){
+      btn.classList.add('unlocked');
+      if(lock) lock.style.display='none';
+    } else {
+      btn.classList.remove('unlocked');
+      if(lock) lock.style.display='inline';
+    }
+  });
+}
+function unlockAll(){
+  ['vocab','fill','gr1','gr2','gr3'].forEach(k=>unlockedSecs.add(k));
+  ['fill','gr1','gr2','gr3'].forEach(k=>{
+    const lk=document.getElementById(k+'-locked');
+    const ct=document.getElementById(k+'-content');
+    if(lk) lk.style.display='none';
+    if(ct) ct.style.display='block';
+  });
+  initMatch();
+  renderFill3();
+  renderGr2();
+  renderGr3();
+  updateNavUI();
+}
+
+// ══ BUILD QUIZ ══
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5)}
+function buildQuiz(){
+  quizQ=shuffle([...vocab]);
+  qIdx=0;results=[];answered=false;
+  renderQ();
+}
+
+function renderQ(){
+  clearInterval(timerInt);
+  const area=document.getElementById('vocab-area');
+  if(qIdx>=quizQ.length){renderResult();return;}
+  const q=quizQ[qIdx];
+  answered=false;timeLeft=10;
+  const opts=shuffle([
+    {zh:q.zh,py:q.py,correct:true},
+    ...q.distractors.map(d=>({zh:d.zh,py:d.py,correct:false}))
+  ]);
+  const dots=quizQ.map((_,i)=>{
+    let c='streak-dot';
+    if(i<results.length) c+=' done-'+results[i];
+    else if(i===qIdx) c+=' current';
+    return `<div class="${c}"></div>`;
+  }).join('');
+
+  area.innerHTML=`<div class="quiz-outer">
+    <div class="streak-row">${dots}</div>
+    <div class="qprog-row">
+      <div class="qprog-track"><div class="qprog-fill" id="qpf" style="width:${qIdx/quizQ.length*100}%"></div></div>
+      <span class="qprog-txt">${qIdx+1} / ${quizQ.length}</span>
+    </div>
+    <div class="timer-row">
+      <div class="timer-ring-wrap">
+        <svg class="timer-svg" width="64" height="64" viewBox="0 0 64 64">
+          <circle class="timer-track" cx="32" cy="32" r="28"/>
+          <circle class="timer-fill" id="tring" cx="32" cy="32" r="28"/>
+        </svg>
+        <div class="timer-num" id="tnum">10</div>
+      </div>
+    </div>
+    <div class="q-meaning">
+      <div class="q-label">Chọn chữ Hán đúng với nghĩa:</div>
+      <div class="q-viet">${q.viet}</div>
+      <div class="q-type">${q.type}</div>
+    </div>
+    <div class="q-opts" id="qopts">
+      ${opts.map((o,i)=>`
+        <div class="q-opt" id="qo${i}" onclick="ansQ(this,${i},${o.correct},'${o.zh.replace(/'/g,"\\'")}','${q.zh.replace(/'/g,"\\'")}','${q.py.replace(/'/g,"\\'")}','${q.viet.replace(/'/g,"\\'")}')">
+          <span class="q-opt-zh">${o.zh}</span>
+          <span class="q-opt-py">${o.py}</span>
+        </div>`).join('')}
+    </div>
+    <div class="q-fb" id="qfb"></div>
+  </div>`;
+  startTimer(opts, q);
+}
+
+function startTimer(opts, q){
+  const maxDash=175.9;
+  timerInt=setInterval(()=>{
+    if(answered){clearInterval(timerInt);return;}
+    timeLeft--;
+    const ring=document.getElementById('tring');
+    const num=document.getElementById('tnum');
+    if(!ring||!num){clearInterval(timerInt);return;}
+    ring.style.strokeDashoffset=maxDash*(1-timeLeft/10);
+    num.textContent=timeLeft;
+    if(timeLeft<=3){ring.classList.add('urgent');num.classList.add('urgent');}
+    if(timeLeft<=0){
+      clearInterval(timerInt);
+      answered=true;
+      playTeng();
+      results.push('skip');
+      document.querySelectorAll('.q-opt').forEach(el=>{
+        if(el.querySelector('.q-opt-zh').textContent===q.zh) el.classList.add('timeout');
+        else el.classList.add('disabled');
+      });
+      const fb=document.getElementById('qfb');
+      if(fb){fb.className='q-fb skip';fb.textContent=`⏰ Hết giờ! Đáp án: ${q.zh} (${q.py})`;}
+      qIdx++;
+      setTimeout(renderQ,1800);
+    }
+  },1000);
+}
+
+function ansQ(el, i, correct, optZh, qZh, qPy, qViet){
+  if(answered) return;
+  answered=true;
+  clearInterval(timerInt);
+  const fb=document.getElementById('qfb');
+  document.querySelectorAll('.q-opt').forEach(o=>o.classList.add('disabled'));
+  if(correct){
+    playTing();
+    results.push('ok');
+    el.classList.add('correct');
+    if(fb){fb.className='q-fb ok';fb.textContent=`✅ Chính xác! ${qZh} (${qPy})`;}
+  } else {
+    playTeng();
+    results.push('no');
+    el.classList.add('wrong');
+    document.querySelectorAll('.q-opt').forEach(o=>{
+      if(o.querySelector('.q-opt-zh').textContent===qZh) o.classList.add('reveal');
+    });
+    if(fb){fb.className='q-fb no';fb.textContent=`❌ Sai rồi! Đáp án đúng: ${qZh} (${qPy}) — ${qViet}`;}
+  }
+  qIdx++;
+  setTimeout(renderQ,1800);
+}
+
+function renderResult(){
+  clearInterval(timerInt);
+  const ok=results.filter(r=>r==='ok').length;
+  const no=results.filter(r=>r==='no').length;
+  const sk=results.filter(r=>r==='skip').length;
+  const total=quizQ.length;
+  const passed=ok===total;
+  const pct=Math.round(ok/total*100);
+  const emoji=passed?'🏆':pct>=70?'💜':pct>=50?'🌸':'💪';
+
+  document.getElementById('vocab-area').innerHTML=`<div class="result-screen">
+    <div class="res-emoji">${emoji}</div>
+    <div class="res-title">Kết quả</div>
+    <div class="res-score">${ok} / ${total}</div>
+    <div class="res-sub">Đúng ${pct}%</div>
+    <div class="res-breakdown">
+      <div class="res-bd ok">✅ Đúng: ${ok}</div>
+      <div class="res-bd no">❌ Sai: ${no}</div>
+      <div class="res-bd sk">⏰ Bỏ qua: ${sk}</div>
+    </div>
+    <div class="res-note ${passed?'pass':'fail'}">
+      ${passed
+        ? '🎉 Xuất sắc! Bạn đã mở khoá tất cả các phần tiếp theo!'
+        : `⚠️ Cần đúng <b>${total}/${total} câu</b> mới mở khoá được.<br>Hãy làm lại nhé!`}
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+      <button class="btn-retry" onclick="buildQuiz()">🔄 Làm lại từ đầu</button>
+      ${passed?`<button class="btn-next-sec show" onclick="unlockAll();showSec('fill')">🔗 Sang Nối từ →</button>`:''}
+    </div>
+  </div>`;
+
+  if(passed){vocabPassed=true;unlockAll();launchConfetti();}
+}
+
+// ══ CONFETTI ══
+function launchConfetti(){
+  const colors=['#c084fc','#fb7185','#a78bfa','#f9a8d4','#fbbf24','#34d399','#e879f9'];
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden';
+  document.body.appendChild(wrap);
+  for(let i=0;i<100;i++){
+    const p=document.createElement('div');
+    const clr=colors[Math.floor(Math.random()*colors.length)];
+    const sz=Math.random()*10+5;
+    const left=Math.random()*100;
+    const delay=Math.random()*1.4;
+    const dur=Math.random()*1.5+1.2;
+    const shape=Math.random()>.5?'50%':'3px';
+    p.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;background:${clr};
+      border-radius:${shape};left:${left}%;top:-20px;
+      animation:confettiFall ${dur}s ${delay}s ease-in forwards;
+      transform:rotate(${Math.random()*360}deg)`;
+    wrap.appendChild(p);
+  }
+  setTimeout(()=>wrap.remove(),5000);
+}
+
+// ══ GRAMMAR 被 ══
+const gr2Data = [
+  { q:'哥哥拿走了我的汉语书', ans:'我的汉语书被/让/叫哥哥拿走了。',
+    note:'汉语书 (tân ngữ) → chủ ngữ; 哥哥 (chủ ngữ) → đứng sau 被' },
+  { q:'儿子用坏我刚买的照相机了', ans:'我刚买的照相机被/让/叫儿子用坏了。',
+    note:'照相机 → chủ ngữ; 儿子 → đứng sau 被' },
+  { q:'大风刮跑了那张照片', ans:'那张照片被大风刮跑了。',
+    note:'Dùng 被 (không dùng 让/叫 với vật vô tri)' },
+  { q:'医生检查了他的身体', ans:'他的身体被/让/叫医生检查了。',
+    note:'身体 → chủ ngữ; 医生 → đứng sau 被' },
+  { q:'妈妈洗干净了地上的衣服', ans:'地上的衣服被/让/叫妈妈洗干净了。',
+    note:'衣服 → chủ ngữ; 妈妈 → đứng sau 被' },
+  { q:'叔叔借走了爸爸的皮鞋', ans:'爸爸的皮鞋被/让/叫叔叔借走了。',
+    note:'皮鞋 → chủ ngữ; 叔叔 → đứng sau 被' },
+  { q:'不是大风刮跑了帽子', ans:'帽子不是被大风刮跑的。',
+    note:'Câu phủ định: 不是...被... hoặc 没被大风刮跑' },
+  { q:'不是哥哥吃完你的香蕉', ans:'你的香蕉不是被/让/叫哥哥吃完的。',
+    note:'Câu phủ định: 不是...被...' },
+  { q:'大家能听见你的声音', ans:'你的声音能被大家听见。',
+    note:'Khi có trợ động từ (能), trợ động từ đặt trước 被' },
+  { q:'你可以解决这个问题', ans:'这个问题可以被你解决。',
+    note:'Khi có trợ động từ (可以), đặt trước 被' },
+];
+let gr2Submitted = false;
+
+function renderGr2(){
+  if(gr2Submitted) return; // preserve state if already submitted
+  gr2Submitted = false;
+  document.getElementById('gr2-submitted').style.display='none';
+  document.querySelector('.fill-action-row') && null;
+  document.getElementById('gr2-trans-list').innerHTML = gr2Data.map((d,i)=>`
+    <div class="trans-item" id="ti-${i}">
+      <div class="trans-num-row">
+        <span class="trans-num">${i+1}</span>
+        <span class="trans-q">${d.q}<span class="trans-arr">→</span></span>
+      </div>
+      <input class="trans-input" id="tr-${i}" placeholder="Viết câu bị động bằng tiếng Trung...">
+      <div class="trans-ans" id="ta-${i}">
+        <div class="trans-ans-label">📝 Đáp án tham khảo</div>
+        <div class="trans-ans-text">${d.ans}</div>
+        <div class="trans-ans-note">💡 ${d.note}</div>
+      </div>
+    </div>`).join('');
+}
+
+function submitGr2(){
+  gr2Submitted = true;
+  let filled = 0;
+  gr2Data.forEach((_,i)=>{
+    const val = document.getElementById(`tr-${i}`).value.trim();
+    const ans = document.getElementById(`ta-${i}`);
+    if(val.length > 0) filled++;
+    ans.classList.add('show');
+    document.getElementById(`tr-${i}`).disabled = true;
+  });
+  const box = document.getElementById('gr2-submitted');
+  box.style.display='block';
+  box.innerHTML=`<div style="margin-top:18px;background:var(--lav-l);border-radius:14px;
+    padding:16px 20px;border:2px solid var(--lav);text-align:center">
+    <div style="font-size:22px;margin-bottom:8px">✅</div>
+    <div style="font-weight:800;color:var(--pur-d);font-size:15px">
+      Đã nộp bài! Đã viết ${filled}/${gr2Data.length} câu.
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">
+      Tham khảo đáp án gợi ý bên dưới mỗi câu nhé 💜
+    </div>
+  </div>`;
+  if(filled===gr2Data.length) launchConfetti();
+}
+
+function resetGr2(){
+  gr2Submitted = false;
+  gr2Data.forEach((_,i)=>{
+    const inp=document.getElementById(`tr-${i}`);
+    const ans=document.getElementById(`ta-${i}`);
+    if(inp){inp.value='';inp.disabled=false;}
+    if(ans) ans.classList.remove('show');
+  });
+  document.getElementById('gr2-submitted').style.display='none';
+}
+
+// ══ FILL BLANK PART 3 ══
+const fillSet1 = [
+  { id:'g1', before:'你每个月花多少钱？你有几张', blank:'信用卡', after:'？' },
+  { id:'g2', before:'这个地方真漂亮，你带', blank:'照相机', after:'了吗？' },
+  { id:'g3', before:'别', blank:'难过', after:'了，手机坏了就再买一个吧。' },
+  { id:'g4', before:'我什么时候能知道这次考试的', blank:'成绩', after:'？' },
+  { id:'g5', before:'今天的天气', blank:'多么', after:'好啊！' },
+];
+const fillSet2 = [
+  { id:'g6', isDialog:true,
+    lines:[
+      {spk:'A', before:'你想要什么结婚礼物？', blank:null, after:null},
+      {spk:'B', before:'你送给我几个漂亮的', blank:'碗', after:'吧。'},
+    ]},
+  { id:'g7', isDialog:true,
+    lines:[
+      {spk:'A', before:'他怎么又看篮球比赛了？', blank:null, after:null},
+      {spk:'B', before:'', blank:'只有', after:'看球赛，才能让他变得高兴。'},
+    ]},
+  { id:'g8', isDialog:true,
+    lines:[
+      {spk:'A', before:'我的电脑又坏了。', blank:null, after:null},
+      {spk:'B', before:'我', blank:'试', after:'一下，看看有什么问题。'},
+    ]},
+  { id:'g9', isDialog:true,
+    lines:[
+      {spk:'A', before:'你觉得周经理怎么样？', blank:null, after:null},
+      {spk:'B', before:'非常好，很', blank:'关心', after:'我们。'},
+    ]},
+  { id:'g10', isDialog:true,
+    lines:[
+      {spk:'A', before:'请问，去中国银行怎么走？', blank:null, after:null},
+      {spk:'B', before:'一直往', blank:'东', after:'走。'},
+    ]},
+];
+
+function renderFill3(){
+  // Set 1 — simple sentences
+  document.getElementById('fl1').innerHTML = fillSet1.map((f,i)=>`
+    <div class="fill-ex-item">
+      <div class="fill-sent">
+        <span class="fill-num">${i+1}</span>
+        <span>${f.before}</span>
+        <input class="fill-inp" id="${f.id}" placeholder="？" style="min-width:${f.blank.length*22}px">
+        <span class="fill-fb" id="fb-${f.id}"></span>
+        <span>${f.after}</span>
+      </div>
+    </div>`).join('');
+
+  // Set 2 — dialogues
+  document.getElementById('fl2').innerHTML = fillSet2.map((f,i)=>{
+    const num=i+6;
+    const linesHtml=f.lines.map(l=>{
+      if(!l.blank){
+        return `<div class="fill-dial-row">
+          <span class="spk ${l.spk.toLowerCase()}">${l.spk}:</span>
+          <span>${l.before}</span>
+        </div>`;
+      }
+      return `<div class="fill-dial-row">
+        <span class="spk ${l.spk.toLowerCase()}">${l.spk}:</span>
+        <span>${l.before}</span>
+        <input class="fill-inp" id="${f.id}" placeholder="？" style="min-width:${l.blank.length*22+20}px">
+        <span class="fill-fb" id="fb-${f.id}"></span>
+        <span>${l.after}</span>
+      </div>`;
+    }).join('');
+    return `<div class="fill-ex-item">
+      <div class="fill-sent" style="align-items:flex-start;flex-direction:column;gap:0">
+        <span class="fill-num" style="margin-bottom:6px">${num}</span>
+        <div class="fill-dialog-block" style="width:100%">${linesHtml}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function checkFill3(){
+  let ok=0, total=fillSet1.length+fillSet2.length;
+  const check=(id, ans)=>{
+    const inp=document.getElementById(id);
+    const fb=document.getElementById('fb-'+id);
+    if(!inp) return;
+    const val=inp.value.trim();
+    if(val===ans){
+      fb.textContent='✅'; inp.style.color='var(--mint)'; inp.style.borderColor='var(--mint)'; ok++;
+    } else {
+      fb.innerHTML=`❌<span style="font-family:'Noto Serif SC',serif;font-size:14px;color:var(--coral);margin-left:4px">→${ans}</span>`;
+      inp.style.color='var(--coral)'; inp.style.borderColor='var(--coral)';
+    }
+  };
+  fillSet1.forEach(f=>check(f.id, f.blank));
+  fillSet2.forEach(f=>{
+    const line=f.lines.find(l=>l.blank);
+    if(line) check(f.id, line.blank);
+  });
+  const sc=document.getElementById('f3-score');
+  sc.style.display='inline-block';
+  sc.textContent=`🎯 Đúng: ${ok} / ${total}`;
+  sc.className='fill-score-chip '+(ok===total?'pass':'fail');
+  if(ok===total) launchConfetti();
+}
+
+function resetFill3(){
+  [...fillSet1,...fillSet2].forEach(f=>{
+    const inp=document.getElementById(f.id);
+    const fb=document.getElementById('fb-'+f.id);
+    if(inp){inp.value='';inp.style.color='var(--pur-d)';inp.style.borderColor='var(--pur)';}
+    if(fb) fb.innerHTML='';
+  });
+  const sc=document.getElementById('f3-score');
+  if(sc) sc.style.display='none';
+}
+
+// ══ GRAMMAR 只有...才 ══
+const gr3Data = [
+  { vn:'Chỉ có tập thể dục mỗi ngày mới có sức khỏe tốt.',
+    ans:'只有每天运动，才能有好的身体。',
+    note:'只有每天运动 (điều kiện) → 才能有好的身体 (kết quả)',
+    hint:'身体健康 (shēntǐ jiànkāng) — sức khỏe tốt' },
+  { vn:'Chỉ có bạn giúp tôi thì tôi mới hoàn thành công việc này.',
+    ans:'只有你帮我，我才能完成这项工作。',
+    note:'Hai chủ ngữ khác nhau → giữ nguyên cả hai: 只有你…，我才…',
+    hint:'完成 (wánchéng) — hoàn thành' },
+  { vn:'Chỉ có đến Trung Quốc mới có thể hiểu rõ văn hóa Trung Quốc.',
+    ans:'只有去中国，才能真正了解中国文化。',
+    note:'才能 + động từ; dùng 真正 để nhấn mạnh "thực sự hiểu rõ"',
+    hint:'了解 (liǎojiě) — hiểu rõ, tìm hiểu' },
+  { vn:'Chỉ có luyện tập nhiều mới có thể nói tiếng Trung tốt.',
+    ans:'只有多练习，才能把中文说好。',
+    note:'把中文说好 = nói tiếng Trung tốt (cấu trúc 把)',
+    hint:'练习 (liànxí) — luyện tập' },
+  { vn:'Chỉ có biết tiếng Trung mới có thể làm công việc này.',
+    ans:'只有会中文，才能做这份工作。',
+    note:'只有会中文 — điều kiện duy nhất để làm công việc đó' },
+  { vn:'Chỉ có uống nhiều nước mới tốt cho sức khỏe.',
+    ans:'只有多喝水，才对身体好。',
+    note:'对身体好 = tốt cho sức khỏe; không cần 才能 ở đây' },
+  { vn:'Chỉ có bạn mới khiến tôi yên tâm.',
+    ans:'只有你才让我放心。',
+    note:'只有你才… — nhấn mạnh chủ thể duy nhất; 放心 = yên tâm',
+    hint:'放心 (fàngxīn) — yên tâm, an lòng' },
+  { vn:'Chỉ có hỏi giáo viên thì mới biết đáp án.',
+    ans:'只有问老师，才能知道答案。',
+    note:'才能知道 = mới có thể biết' },
+  { vn:'Chỉ có cô ấy mới nghĩ ra biện pháp mới.',
+    ans:'只有她才能想出新办法。',
+    note:'Nhấn mạnh chủ thể duy nhất: 只有她才… (không cần mệnh đề điều kiện riêng)',
+    hint:'办法 (bànfǎ) — biện pháp, cách giải quyết' },
+  { vn:'Chỉ khi trời tối dần, bọn trẻ mới phát hiện đến lúc phải về nhà rồi.',
+    ans:'只有天黑下来，孩子们才发现应该回家了。',
+    note:'天黑下来 = trời tối dần; 应该回家了 = đến lúc phải về nhà',
+    hint:'发现应该 (fāxiàn yīnggāi) — phát hiện ra rằng nên / đến lúc phải' },
+];
+let gr3Submitted = false;
+
+function renderGr3(){
+  if(gr3Submitted) return;
+  gr3Submitted = false;
+  document.getElementById('gr3-submitted').style.display='none';
+  document.getElementById('gr3-trans-list').innerHTML = gr3Data.map((d,i)=>`
+    <div class="trans-item" id="gt3-${i}">
+      <div class="trans-num-row">
+        <span class="trans-num">${i+1}</span>
+        <span class="trans-q" style="color:var(--muted);font-family:'Nunito',sans-serif;font-size:15px">${d.vn}</span>
+      </div>
+      ${d.hint ? `<div style="margin-bottom:8px">
+        <button class="gr3-hint-btn" onclick="toggleGr3Hint(${i})" id="hbtn-${i}">💡 Gợi ý</button>
+        <div class="gr3-hint-text" id="htxt-${i}" style="display:none">${d.hint}</div>
+      </div>` : ''}
+      <input class="trans-input" id="gr3-${i}" placeholder="只有……才……">
+      <div class="trans-ans" id="ga3-${i}">
+        <div class="trans-ans-label">📝 Đáp án tham khảo</div>
+        <div class="trans-ans-text">${d.ans}</div>
+        <div class="trans-ans-note">💡 ${d.note}</div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleGr3Hint(i){
+  const txt=document.getElementById(`htxt-${i}`);
+  const btn=document.getElementById(`hbtn-${i}`);
+  if(txt.style.display==='none'){
+    txt.style.display='block';
+    btn.textContent='🙈 Ẩn gợi ý';
+  } else {
+    txt.style.display='none';
+    btn.textContent='💡 Gợi ý';
+  }
+}
+
+function submitGr3(){
+  gr3Submitted = true;
+  let filled = 0;
+  gr3Data.forEach((_,i)=>{
+    const val = document.getElementById(`gr3-${i}`).value.trim();
+    if(val.length > 0) filled++;
+    document.getElementById(`ga3-${i}`).classList.add('show');
+    document.getElementById(`gr3-${i}`).disabled = true;
+  });
+  const box = document.getElementById('gr3-submitted');
+  box.style.display = 'block';
+  box.innerHTML = `<div style="margin-top:18px;background:var(--lav-l);border-radius:14px;
+    padding:16px 20px;border:2px solid var(--lav);text-align:center">
+    <div style="font-size:22px;margin-bottom:8px">✅</div>
+    <div style="font-weight:800;color:var(--pur-d);font-size:15px">
+      Đã nộp bài! Đã viết ${filled}/${gr3Data.length} câu.
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">
+      Tham khảo đáp án gợi ý bên dưới mỗi câu nhé 💜
+    </div>
+  </div>`;
+  if(filled === gr3Data.length) launchConfetti();
+}
+
+function resetGr3(){
+  gr3Submitted = false;
+  gr3Data.forEach((_,i)=>{
+    const inp = document.getElementById(`gr3-${i}`);
+    const ans = document.getElementById(`ga3-${i}`);
+    if(inp){ inp.value=''; inp.disabled=false; }
+    if(ans) ans.classList.remove('show');
+  });
+  document.getElementById('gr3-submitted').style.display='none';
+}
+
+// ══ MATCHING EXERCISE ══
+const matchPairs = [
+  { verb:{zh:'解决',py:'jiějué'},   obj:{zh:'问题',py:'wèntí'} },
+  { verb:{zh:'影响',py:'yǐngxiǎng'},obj:{zh:'朋友',py:'péngyou'} },
+  { verb:{zh:'开走',py:'kāi zǒu'},  obj:{zh:'汽车',py:'qìchē'} },
+  { verb:{zh:'花完',py:'huā wán'},  obj:{zh:'钱',py:'qián'} },
+  { verb:{zh:'骑走',py:'qí zǒu'},   obj:{zh:'自行车',py:'zìxíngchē'} },
+  { verb:{zh:'用坏',py:'yòng huài'},obj:{zh:'照相机',py:'zhàoxiàngjī'} },
+];
+// correct mapping: verb index → obj index
+const correctMap = {0:0,1:1,2:2,3:3,4:4,5:5};
+
+let matchSelVerb = null; // index of selected verb
+let matchSelObj  = null;
+let matchDone    = new Set(); // matched verb indices
+let matchErrors  = 0;
+
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5)}
+
+function initMatch(){
+  matchSelVerb=null; matchSelObj=null;
+  matchDone=new Set(); matchErrors=0;
+  // shuffle both cols independently
+  window._verbOrder = shuffle([...Array(matchPairs.length).keys()]);
+  window._objOrder  = shuffle([...Array(matchPairs.length).keys()]);
+  renderMatchGrid();
+}
+
+function renderMatchGrid(){
+  const grid=document.getElementById('match-grid');
+  if(!grid) return;
+  const verbCol=window._verbOrder.map(i=>{
+    const v=matchPairs[i].verb;
+    const isDone=matchDone.has(i);
+    return `<div class="match-item${isDone?' matched':''}" id="mv-${i}" onclick="clickVerb(${i})">
+      <div class="mi-zh">${v.zh}</div>
+    </div>`;
+  }).join('');
+  const objCol=window._objOrder.map(i=>{
+    const o=matchPairs[i].obj;
+    const isDone=[...matchDone].some(vi=>correctMap[vi]===i);
+    return `<div class="match-item${isDone?' matched':''}" id="mo-${i}" onclick="clickObj(${i})">
+      <div class="mi-zh">${o.zh}</div>
+    </div>`;
+  }).join('');
+  grid.innerHTML=`
+    <div class="match-col">
+      <div class="match-col-label">Động từ</div>
+      ${verbCol}
+    </div>
+    <div class="match-col">
+      <div class="match-col-label">Tân ngữ</div>
+      ${objCol}
+    </div>`;
+  updateMatchScore();
+}
+
+function clickVerb(i){
+  if(matchDone.has(i)) return;
+  // deselect previous verb
+  if(matchSelVerb!==null && matchSelVerb!==i){
+    const prev=document.getElementById(`mv-${matchSelVerb}`);
+    if(prev) prev.classList.remove('selected');
+  }
+  matchSelVerb=i;
+  const el=document.getElementById(`mv-${i}`);
+  if(el) el.classList.toggle('selected');
+  // if obj already selected → try match
+  if(matchSelObj!==null) tryMatch();
+}
+
+function clickObj(i){
+  const alreadyMatched=[...matchDone].some(vi=>correctMap[vi]===i);
+  if(alreadyMatched) return;
+  // deselect previous obj
+  if(matchSelObj!==null && matchSelObj!==i){
+    const prev=document.getElementById(`mo-${matchSelObj}`);
+    if(prev) prev.classList.remove('selected');
+  }
+  matchSelObj=i;
+  const el=document.getElementById(`mo-${i}`);
+  if(el) el.classList.toggle('selected');
+  if(matchSelVerb!==null) tryMatch();
+}
+
+function tryMatch(){
+  const vi=matchSelVerb, oi=matchSelObj;
+  if(vi===null||oi===null) return;
+  const velEl=document.getElementById(`mv-${vi}`);
+  const oiEl=document.getElementById(`mo-${oi}`);
+  if(correctMap[vi]===oi){
+    // correct!
+    playTing();
+    matchDone.add(vi);
+    if(velEl){velEl.classList.remove('selected');velEl.classList.add('matched');}
+    if(oiEl){oiEl.classList.remove('selected');oiEl.classList.add('matched');}
+    matchSelVerb=null; matchSelObj=null;
+    updateMatchScore();
+    if(matchDone.size===matchPairs.length){
+      setTimeout(()=>{
+        launchConfetti();
+        document.getElementById('match-result').className='match-result pass';
+        document.getElementById('match-result').textContent=`🎉 Xuất sắc! Nối đúng tất cả!`;
+      },400);
+    }
+  } else {
+    // wrong
+    playTeng();
+    matchErrors++;
+    if(velEl) velEl.classList.add('wrong-flash');
+    if(oiEl)  oiEl.classList.add('wrong-flash');
+    setTimeout(()=>{
+      if(velEl){velEl.classList.remove('wrong-flash','selected');}
+      if(oiEl){oiEl.classList.remove('wrong-flash','selected');}
+      matchSelVerb=null; matchSelObj=null;
+    },500);
+    const res=document.getElementById('match-result');
+    if(res){res.className='match-result fail';res.textContent=`❌ Chưa đúng! Thử lại nhé.`;}
+  }
+}
+
+function updateMatchScore(){
+  const n=matchDone.size, total=matchPairs.length;
+  document.getElementById('mp-fill').style.width=(n/total*100)+'%';
+  document.getElementById('mp-txt').textContent=`Đúng: ${n} / ${total}`;
+}
+
+function resetMatch(){
+  document.getElementById('match-result').className='match-result';
+  document.getElementById('match-result').textContent='';
+  initMatch();
+}
+
+// ══ INIT ══
+updateNavUI();
+buildQuiz();
+</script>
+</body>
+</html>
